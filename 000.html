@@ -211,12 +211,14 @@
             font-size:16px;letter-spacing:2px;outline:none;box-sizing:border-box;
         }
         .gate-input:focus{border-color:#fff;}
-        .gate-actions{margin-top:16px;}
+        .gate-actions{margin-top:16px;display:flex;justify-content:center;gap:14px;}
         .gate-actions button{
             padding:9px 28px;background:#111;color:#ddd;
             border:1px solid #999;cursor:pointer;font-size:15px;letter-spacing:3px;
         }
         .gate-actions button:hover{background:#222;color:#fff;}
+        .gate-actions .gate-cancel{border-color:#666;color:#999;}
+        .gate-actions .gate-cancel:hover{border-color:#aaa;color:#ddd;}
         .gate-error{min-height:22px;margin-top:14px;color:#992222;font-size:13px;letter-spacing:1px;}
 
         /* ---------- 模因杀死剂验证加载条 ---------- */
@@ -227,20 +229,38 @@
             opacity:0;pointer-events:none;transition:opacity .25s ease;
         }
         .memetic.is-on{opacity:1;pointer-events:auto;}
-        .memetic-panel{width:min(520px,88vw);text-align:center;}
-        .memetic-title{color:#fff;font-size:20px;letter-spacing:4px;margin-bottom:22px;}
-        .memetic-track{height:8px;border:1px solid #e6e6e6;background:#111;overflow:hidden;}
-        .memetic-fill{height:100%;width:0%;background:#e6e6e6;transition:width .3s ease;}
-        .memetic-meta{display:flex;justify-content:space-between;color:#aaa;font-size:13px;letter-spacing:1px;margin-top:10px;}
+        .memetic-panel{width:min(720px,92vw);text-align:center;padding:0 10px;}
+        .memetic-title{color:#fff;font-size:20px;letter-spacing:4px;margin-bottom:18px;position:relative;z-index:3;}
+        /* 倒计时：在隐藏进度条后、放出图片前显示 3 → 2 → 1 */
+        .memetic-count{
+            min-height:96px;color:#fff;
+            font-size:76px;line-height:1;letter-spacing:6px;
+            font-family:Consolas,"Courier New",monospace;
+            text-shadow:0 0 26px rgba(255,255,255,.35);
+        }
+        .memetic-count:empty{min-height:0;}
+        .memetic-track{height:8px;border:1px solid #e6e6e6;background:#111;overflow:hidden;transition:opacity .25s ease;}
+        .memetic-fill{height:100%;width:0%;background:#e6e6e6;transition:width .12s linear;}
+        .memetic-meta{display:flex;justify-content:space-between;color:#aaa;font-size:13px;letter-spacing:1px;margin-top:10px;transition:opacity .25s ease;}
+        /* 投放阶段：隐藏加载条与百分比，先倒计时，再显示完整图片 */
+        .memetic.is-agent .memetic-track,
+        .memetic.is-agent .memetic-meta{opacity:0;}
         .memetic-img{
-            display:none;margin:22px auto 0;width:100%;max-width:420px;
-            border:1px solid #e6e6e6;
-            transform:scale(.94);opacity:0;
-            transition:transform .4s ease,opacity .4s ease;
+            display:none;margin:0 auto;width:auto;height:auto;
+            max-width:min(92vw,700px);max-height:56vh;
+            object-fit:contain;object-position:center;
+            transform:scale(.96);opacity:0;
+            transition:transform .45s ease,opacity .45s ease;
         }
         .memetic-img.is-on{
-            display:block;transform:scale(1);opacity:1;
+            display:block;margin-top:clamp(36px,8vh,96px);
+            transform:scale(1);opacity:1;
             animation:memeticWarp 2.4s ease-in-out infinite alternate;
+        }
+        @media (max-width:480px){
+            .memetic-title{font-size:17px;letter-spacing:2px;}
+            .memetic-count{font-size:60px;}
+            .memetic-img{max-width:94vw;max-height:52vh;}
         }
         @keyframes memeticWarp{
             from{filter:hue-rotate(0deg) contrast(1);}
@@ -409,7 +429,7 @@
     <div class="gate-panel">
         <div class="gate-title">000 · 最高权限验证</div>
         <input class="gate-input" id="gateInput" type="password" placeholder="请输入访问密码" autocomplete="off">
-        <div class="gate-actions"><button id="gateConfirm" type="button">确认</button></div>
+        <div class="gate-actions"><button id="gateConfirm" type="button">确认</button><button id="gateCancel" class="gate-cancel" type="button">取消</button></div>
         <div class="gate-error" id="gateError"></div>
     </div>
 </div>
@@ -417,8 +437,9 @@
 <div class="memetic" id="memetic" aria-hidden="true">
     <div class="memetic-panel">
         <div class="memetic-title" id="memeticTitle">正在检验权限</div>
+        <div class="memetic-count" id="memeticCount"></div>
         <div class="memetic-track"><div class="memetic-fill" id="memeticFill"></div></div>
-        <div class="memetic-meta"><span id="memeticStatus">正在检验身份等级信息</span><span id="memeticPct">0/100</span></div>
+        <div class="memetic-meta"><span id="memeticStatus">正在检验身份等级信息</span><span id="memeticPct">0%</span></div>
         <img class="memetic-img" id="memeticImg" src="000-memetic-agent.jpg" alt="">
     </div>
 </div>
@@ -540,16 +561,25 @@
     var gate = document.getElementById("gate");
     var input = document.getElementById("gateInput");
     var confirmBtn = document.getElementById("gateConfirm");
+    var cancelBtn = document.getElementById("gateCancel");
     var error = document.getElementById("gateError");
     var memetic = document.getElementById("memetic");
     var mTitle = document.getElementById("memeticTitle");
+    var mCount = document.getElementById("memeticCount");
     var mFill = document.getElementById("memeticFill");
     var mPct = document.getElementById("memeticPct");
     var mStatus = document.getElementById("memeticStatus");
     var mImg = document.getElementById("memeticImg");
     var enterFlash = document.getElementById("enterFlash");
     var enterCrash = document.getElementById("enterCrash");
-    if (!gate || !input || !confirmBtn || !error || !memetic || !enterFlash || !enterCrash) { return; }
+    if (!gate || !input || !confirmBtn || !cancelBtn || !error || !memetic || !mCount || !enterFlash || !enterCrash) { return; }
+
+    /* 两次「███已介入修正」后：原密码失效，仅隐藏密码可用 */
+    var normalDisabled = false;
+    try {
+        localStorage.removeItem("scx.000.sealed");   /* 清除旧版封闭标记，避免残留影响 */
+        normalDisabled = localStorage.getItem("scx.000.normalDisabled") === "1";
+    } catch (e) {}
 
     function show(el) { el.classList.add("is-on"); el.setAttribute("aria-hidden", "false"); }
     function hide(el) { el.classList.remove("is-on"); el.setAttribute("aria-hidden", "true"); }
@@ -564,7 +594,7 @@
 
     function submit() {
         var v = input.value;
-        if (v === NORMAL) { normalFlow(); }
+        if (v === NORMAL && !normalDisabled) { normalFlow(); }
         else if (v === SPECIAL) { specialFlow(); }
         else { error.textContent = "密码错误"; input.select(); }
     }
@@ -572,38 +602,63 @@
     function normalFlow() {
         hide(gate);
         show(memetic);
-        var steps = [
-            [0,   "正在检验权限",           "正在建立安全连接"],
-            [12,  "正在检验身份等级信息",   "正在检验权限"],
-            [25,  "正在施加模因杀死剂因素", "正在施加模因杀死剂因素"],
-            [38,  "正在施加模因杀死剂因素", "正在施加模因杀死剂因素"],
-            [46,  "模因样本暴露中…",       "正在施加模因杀死剂因素"],
-            [60,  "等待生命体征反馈…",     "正在施加模因杀死剂因素"],
-            [76,  "检测到生命体征未消失",   "检测到生命体征未消失"],
-            [90,  "权限通过",               "权限通过"],
-            [100, "权限通过",               "权限校验完成"]
-        ];
-        var i = 0;
-        function step() {
-            if (i >= steps.length) {
-                setTimeout(function () {
+        memetic.classList.remove("is-agent");
+        mImg.classList.remove("is-on");
+        mCount.textContent = "";
+
+        /* 百分比加载条：requestAnimationFrame + ease-in-out，流畅推进 */
+        function bar(from, to, ms, title, status, done) {
+            mTitle.textContent = title;
+            mStatus.textContent = status;
+            var start = null;
+            function frame(ts) {
+                if (start === null) { start = ts; }
+                var ratio = Math.min(1, (ts - start) / ms);
+                var eased = ratio < 0.5 ? 2 * ratio * ratio : 1 - Math.pow(-2 * ratio + 2, 2) / 2;
+                var p = from + (to - from) * eased;
+                mFill.style.width = p + "%";
+                mPct.textContent = Math.round(p) + "%";
+                if (ratio < 1) { requestAnimationFrame(frame); }
+                else { done(); }
+            }
+            requestAnimationFrame(frame);
+        }
+
+        /* 投放流程：先隐藏加载条 → 准备投放 → 3/2/1 倒计时 → 图片 → 恢复加载条 */
+        function deploy() {
+            memetic.classList.add("is-agent");     /* 隐藏加载条与百分比 */
+            mTitle.textContent = "准备投放模因杀死因素";
+            mStatus.textContent = "";
+            var nums = [3, 2, 1];
+            var i = 0;
+            function tick() {
+                if (i < nums.length) {
+                    mCount.textContent = String(nums[i++]);
+                    setTimeout(tick, 800);
+                } else {
+                    mCount.textContent = "";
+                    mImg.classList.add("is-on");   /* 完整显示图片，上方留白 */
+                    setTimeout(afterImage, 1400);
+                }
+            }
+            setTimeout(tick, 700);
+        }
+
+        function afterImage() {
+            mImg.classList.remove("is-on");
+            memetic.classList.remove("is-agent");  /* 恢复加载条 */
+            bar(76, 100, 1700, "检测到生命体征未消失", "检测到生命体征未消失", function () {
+                bar(100, 100, 650, "权限通过", "权限校验完成", function () {
                     hide(memetic);
-                    mImg.classList.remove("is-on");
                     unlock();
                     window.scrollTo(0, 0);
-                }, 700);
-                return;
-            }
-            var s = steps[i++];
-            mFill.style.width = s[0] + "%";
-            mPct.textContent = s[0] + "/100";
-            mStatus.textContent = s[1];
-            mTitle.textContent = s[2];
-            if (s[0] === 38) { mImg.classList.add("is-on"); }
-            var delay = (s[0] === 46) ? 2600 : (s[0] === 60 ? 1200 : 420);
-            setTimeout(step, delay);
+                });
+            });
         }
-        setTimeout(step, 350);
+
+        setTimeout(function () {
+            bar(0, 30, 1500, "正在检验身份等级信息", "正在建立安全连接", deploy);
+        }, 300);
     }
 
     function specialFlow() {
@@ -622,8 +677,10 @@
     }
 
     confirmBtn.addEventListener("click", submit);
+    cancelBtn.addEventListener("click", function () { location.href = "list.html"; });
     input.addEventListener("keydown", function (ev) {
         if (ev.key === "Enter") { submit(); }
+        else if (ev.key === "Escape") { location.href = "list.html"; }
     });
 })();
 </script>
@@ -671,6 +728,7 @@
     }
 
     var level = 0;
+    var scrambleRatio = 0;       /* 已到达的最高乱码比例：只升不降 */
     var crashed = false;
     var hiddenBottomTimer = null;
     function progress() {
@@ -696,18 +754,28 @@
             return;
         }
 
-        /* 正常密码路径：原有逐级崩坏与触底即崩坏，保持不变 */
+        /* 正常密码路径：崩坏只升不降——到达某级后往回滚动，损坏效果保持不变 */
         var next = p >= 0.94 ? 3 : (p >= 0.72 ? 2 : (p >= 0.45 ? 1 : 0));
-        if (next !== level) {
+        if (next > level) {
             level = next;
             body.setAttribute("data-corrupt", String(level));
-            scramble([0, 0.06, 0.18, 0.42][level]);
+            scrambleRatio = [0, 0.06, 0.18, 0.42][level];
+            scramble(scrambleRatio);
         }
         if (p >= 0.985) { crash(); }
     }
     function crash() {
         if (crashed) { return; }
         crashed = true;
+
+        /* 累计「███已介入修正」次数；连续 2 次后原密码失效，仅隐藏密码可用 */
+        try {
+            var n = parseInt(localStorage.getItem("scx.000.corrections") || "0", 10) || 0;
+            n += 1;
+            localStorage.setItem("scx.000.corrections", String(n));
+            if (n >= 2) { localStorage.setItem("scx.000.normalDisabled", "1"); }
+        } catch (e) {}
+
         try {
             sessionStorage.removeItem("scx.session");
             sessionStorage.removeItem("scx.restore");

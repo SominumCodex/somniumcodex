@@ -302,7 +302,7 @@
     <div class="check-panel">
         <div class="check-title">正在建立安全连接</div>
         <div class="check-track"><div class="check-fill" id="checkFill"></div></div>
-        <div class="check-meta"><span id="checkText">正在检验身份等级信息</span><span id="checkPct">0/100</span></div>
+        <div class="check-meta"><span id="checkText">正在检验身份等级信息</span><span id="checkPct">0%</span></div>
         <div class="check-status" id="checkStatus"></div>
     </div>
 </div>
@@ -467,7 +467,7 @@
         var step = Math.random() < 0.2 ? 0 : (2 + Math.floor(Math.random() * 8));
         p = Math.min(100, p + step);
         fill.style.width = p + "%";
-        pct.textContent = p + "/100";
+        pct.textContent = p + "%";
         if (p < 45) { text.textContent = "正在检验身份等级信息"; }
         else if (p < 85) { text.textContent = "正在检验权限"; }
         else if (p < 100) { text.textContent = "正在载入档案目录"; }
