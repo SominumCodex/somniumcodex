@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>梦闻录 | 000 - 梦</title>
+    <style>
+        * {margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft Yahei",sans-serif;}
+        body{
+            background:#080808;
+            color:#d8d8d8;
+            line-height:1.8;
+            padding-top:80px;
+            padding-left:40px;
+            padding-right:40px;
+            padding-bottom:40px;
+            font-size:18px;
+        }
+        .nav-bar{
+            position: fixed;
+            top:0;
+            left:0;
+            width:100%;
+            background:#111;
+            padding:12px 40px;
+            border-bottom:1px solid #282828;
+            z-index: 10;
+        }
+        .back{
+            display:inline-block;
+            color:#ffffff;
+            text-decoration:none;
+            font-size:16px;
+            padding:4px 0;
+        }
+        .back:hover{
+            color:#992222;
+        }
+        h1{
+            color:#fff;
+            font-size:30px;
+            letter-spacing:4px;
+            margin-bottom:8px;
+        }
+        .subtitle{
+            color:#888;
+            margin-bottom:15px;
+        }
+        hr{
+            border:none;
+            height:2px;
+            background:#e0e0e0;
+            margin:22px 0;
+        }
+        .info-line{
+            margin:6px 0;
+        }
+        .big-text{
+            font-size:24px;
+            color:#ffffff;
+            font-weight:bold;
+            margin:18px 0 8px;
+        }
+        p{
+            margin-bottom:14px;
+        }
+        .del{
+            text-decoration: line-through;
+            color:#888;
+        }
+        a.internal-link{
+            color:#73b8ff;
+            text-decoration:none;
+        }
+        a.internal-link:hover{
+            color:#b6d8ff;
+        }
+        .page-nav{
+            margin-top:40px;
+            padding-top:18px;
+            border-top:1px solid #282828;
+            display:flex;
+            align-items:center;
+            gap:22px;
+            font-size:14px;
+            letter-spacing:1px;
+        }
+        .page-nav .nav-spacer{flex:1;}
+        .page-nav a{
+            color:#9a9a9a;
+            text-decoration:none;
+            transition:color .25s ease, letter-spacing .25s ease;
+        }
+        .page-nav a:hover{
+            color:#d8d8d8;
+            letter-spacing:2px;
+        }
+
+        /* ---------- 采访 / 实验记录框：白线边框 + 浅灰底 ---------- */
+        .record-box{
+            border:1px solid #e6e6e6;
+            background:rgba(210,210,210,0.09);
+            padding:14px 18px;
+            margin:16px 0;
+            border-radius:2px;
+        }
+        .record-box .big-text:first-child{margin-top:0;}
+        .record-box p:last-child{margin-bottom:0;}
+
+        /* ---------- 损坏 / 乱码样式 ---------- */
+        .corrupt-text{
+            color:#ff6b6b;
+            font-family:Consolas,"Courier New",monospace;
+            letter-spacing:2px;
+            text-shadow:2px 0 #00e5ff,-2px 0 #ff00c8;
+            background:rgba(255,60,60,0.10);
+            padding:0 3px;
+            animation:corruptFlicker .38s steps(2) infinite;
+        }
+        @keyframes corruptFlicker{
+            0%{transform:translate(0,0);opacity:1;}
+            25%{transform:translate(1px,-1px);opacity:.65;}
+            50%{transform:translate(-2px,1px);opacity:1;}
+            75%{transform:translate(2px,0);opacity:.5;}
+            100%{transform:translate(0,0);opacity:1;}
+        }
+
+        /* ---------- 000：随滚动逐步崩坏 ---------- */
+        body[data-corrupt="1"] .dok-body{text-shadow:1px 0 rgba(255,0,120,.45),-1px 0 rgba(0,220,255,.45);}
+        body[data-corrupt="2"] .dok-body{animation:glitchShake .5s steps(2) infinite;}
+        body[data-corrupt="2"] .dok-body p,
+        body[data-corrupt="2"] .dok-body .big-text{text-shadow:3px 0 rgba(255,0,90,.6),-3px 0 rgba(0,230,255,.6);}
+        body[data-corrupt="3"] .dok-body{
+            animation:glitchShake .16s steps(2) infinite;
+            filter:contrast(1.5) saturate(1.8);
+        }
+        body[data-corrupt="3"] .dok-body::after{
+            content:"";
+            position:fixed;inset:0;pointer-events:none;z-index:50;
+            background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 2px,transparent 2px 5px);
+            animation:scanJitter .18s steps(2) infinite;
+        }
+        @keyframes glitchShake{
+            0%{transform:translate(0,0);clip-path:inset(0 0 0 0);}
+            20%{transform:translate(-3px,1px);clip-path:inset(8% 0 42% 0);}
+            40%{transform:translate(4px,-2px);clip-path:inset(55% 0 12% 0);}
+            60%{transform:translate(-2px,2px);clip-path:inset(22% 0 60% 0);}
+            80%{transform:translate(3px,0);clip-path:inset(70% 0 5% 0);}
+            100%{transform:translate(0,0);clip-path:inset(0 0 0 0);}
+        }
+        @keyframes scanJitter{
+            0%{transform:translateY(0);opacity:.7;}
+            50%{transform:translateY(6px);opacity:.25;}
+            100%{transform:translateY(-4px);opacity:.8;}
+        }
+        body.is-crashing .dok-body{animation:none;filter:none;}
+
+        /* ---------- 崩溃覆盖层 ---------- */
+        .crash-overlay{
+            position:fixed;inset:0;z-index:9999;
+            background:#000;opacity:0;pointer-events:none;
+            display:flex;align-items:center;justify-content:center;
+            transition:opacity .18s linear;
+        }
+        .crash-overlay.is-on{opacity:1;pointer-events:auto;}
+        .crash-noise{
+            position:absolute;inset:0;
+            background:
+                repeating-linear-gradient(0deg,rgba(255,255,255,.10) 0 2px,transparent 2px 6px),
+                repeating-linear-gradient(90deg,rgba(255,0,90,.12) 0 3px,transparent 3px 9px),
+                #050505;
+            animation:crashFlash .09s steps(2) infinite;
+        }
+        @keyframes crashFlash{
+            0%{transform:translate(0,0);filter:hue-rotate(0deg);}
+            50%{transform:translate(-6px,4px);filter:hue-rotate(90deg);}
+            100%{transform:translate(5px,-3px);filter:hue-rotate(200deg);}
+        }
+        .crash-overlay.is-cleared .crash-noise{display:none;}
+        .crash-message{
+            position:relative;z-index:2;
+            color:#fff;font-size:34px;letter-spacing:8px;
+            opacity:0;transform:scale(.96);
+            text-shadow:0 0 24px rgba(255,255,255,.35);
+        }
+        .crash-overlay.is-cleared .crash-message{
+            opacity:1;transform:scale(1);
+            transition:opacity .5s ease,transform .5s ease;
+        }
+
+
+        /* ---------- 000：进入前最高权限验证 ---------- */
+        body.is-locked{overflow:hidden;}
+        .gate{
+            position:fixed;inset:0;z-index:10000;
+            background:#050505;
+            display:flex;align-items:center;justify-content:center;
+            opacity:0;pointer-events:none;transition:opacity .25s ease;
+        }
+        .gate.is-on{opacity:1;pointer-events:auto;}
+        .gate-panel{
+            width:min(430px,86vw);
+            border:1px solid #e6e6e6;
+            background:rgba(18,18,18,.96);
+            padding:30px 28px;text-align:center;
+        }
+        .gate-title{color:#fff;font-size:22px;letter-spacing:5px;margin-bottom:20px;}
+        .gate-input{
+            width:100%;padding:11px 12px;
+            background:#0b0b0b;border:1px solid #666;color:#fff;
+            font-size:16px;letter-spacing:2px;outline:none;box-sizing:border-box;
+        }
+        .gate-input:focus{border-color:#fff;}
+        .gate-actions{margin-top:16px;}
+        .gate-actions button{
+            padding:9px 28px;background:#111;color:#ddd;
+            border:1px solid #999;cursor:pointer;font-size:15px;letter-spacing:3px;
+        }
+        .gate-actions button:hover{background:#222;color:#fff;}
+        .gate-error{min-height:22px;margin-top:14px;color:#992222;font-size:13px;letter-spacing:1px;}
+
+        /* ---------- 模因杀死剂验证加载条 ---------- */
+        .memetic{
+            position:fixed;inset:0;z-index:10010;
+            background:#050505;
+            display:flex;align-items:center;justify-content:center;
+            opacity:0;pointer-events:none;transition:opacity .25s ease;
+        }
+        .memetic.is-on{opacity:1;pointer-events:auto;}
+        .memetic-panel{width:min(520px,88vw);text-align:center;}
+        .memetic-title{color:#fff;font-size:20px;letter-spacing:4px;margin-bottom:22px;}
+        .memetic-track{height:8px;border:1px solid #e6e6e6;background:#111;overflow:hidden;}
+        .memetic-fill{height:100%;width:0%;background:#e6e6e6;transition:width .3s ease;}
+        .memetic-meta{display:flex;justify-content:space-between;color:#aaa;font-size:13px;letter-spacing:1px;margin-top:10px;}
+        .memetic-img{
+            display:none;margin:22px auto 0;width:100%;max-width:420px;
+            border:1px solid #e6e6e6;
+            transform:scale(.94);opacity:0;
+            transition:transform .4s ease,opacity .4s ease;
+        }
+        .memetic-img.is-on{
+            display:block;transform:scale(1);opacity:1;
+            animation:memeticWarp 2.4s ease-in-out infinite alternate;
+        }
+        @keyframes memeticWarp{
+            from{filter:hue-rotate(0deg) contrast(1);}
+            to{filter:hue-rotate(18deg) contrast(1.18);}
+        }
+
+        /* ---------- 特殊密码：全屏崩坏后直入原文 ---------- */
+        .enter-crash{
+            position:fixed;inset:0;z-index:10020;
+            background:#000;opacity:0;pointer-events:none;
+            transition:opacity .12s linear;
+        }
+        .enter-crash.is-on{opacity:1;pointer-events:auto;}
+        .enter-crash .crash-noise{position:absolute;inset:0;}
+        .enter-flash{
+            position:fixed;inset:0;z-index:10015;
+            background:#000;opacity:0;pointer-events:none;
+        }
+        .enter-flash.is-on{
+            opacity:1;pointer-events:auto;
+            animation:strobeFlash .32s steps(1) infinite;
+        }
+        @keyframes strobeFlash{
+            0%,49%{background:#000;}
+            50%,100%{background:transparent;}
+        }
+
+    </style>
+</head>
+<body>
+    <div class="nav-bar">
+        <a id="backBtn" class="back" href="list.html">← 返回</a >
+    </div>
+
+    <h1 id="000">000 - 梦</h1>
+    <div class="subtitle">Somnium Codex · 异常实体档案</div>
+    <hr>
+
+    <p class="info-line">项目编号：000</p >
+    <p class="info-line">项目名称：梦</p >
+    <p class="info-line">收容等级：Apollyon</p >
+    <hr>
+
+<div class="dok-body">
+
+<p class="big-text">收容状态</p >
+<p>不可收容。不存在可以限制、隔绝、封存000的手段。所有收容尝试、封锁协议、维度隔离预案全部宣告失效。本档案仅为观测推论汇总，000的客观存在性在收容研究部内部存在巨大争议，无任何可复现、可实证的探测数据。</p >
+
+<p class="big-text">档案前置注释</p >
+<p>《梦闻录（SomniumCodex）》归档全部异常实体、异象、因果畸变、异次元领域，主流假说认为其根源全部追溯至000。</p >
+
+<p>000被冠以代号“梦”<br>
+000向外投放的异常个体、异常规则具备梦幻般的特质：出现毫无预兆、能力猎奇怪异、生效逻辑跳脱常规科学框架，随机、不可预判，如同荒诞的幻梦。</p >
+
+<p class="big-text">假说定义：</p >
+<p>000是一位高维造世级存在，它自主向外投放承载特殊规则的异常实体，投放时机、投放位置、赋予异常的能力完全无规律。异常的能力大多脱离现有物理、化学、因果科学体系，但本身内部自洽，拥有属于自己一套固定逻辑。</p >
+
+<p>所有实体全部是000投放的规则载体。投放行为没有明确目的，没有好恶倾向，没有可识别的意图。</p >
+
+<p class="big-text">描述</p >
+<p>000无固定形态、无空间坐标、无质量、无能量读数。常规电磁探测、引力扫描、中微子探测、高维拓扑探测、精神场测绘设备，在尝试锁定000存在信号的瞬间，探测数据会自发消解、归零、陷入自指悖论。</p >
+
+<p>████首席理论团队曾搭建全域高维脉冲阵列，收集所有实体的收容参数、触发阈值、事故记录，试图反向建立拓扑方程组，计算、拟合000的存在形式与投放机制。经过██小时不间断算力推演，最终输出结果只有无限循环的矛盾解，所有数学模型在即将收敛前自行崩坏，无法提取任何有效特征。</p >
+
+<p>收容内部分成两大派系：</p >
+
+<p class="big-text">支持假说派（高层主流观点）：</p >
+<p>000真实存在。</p >
+
+<p>唯一的支撑来源来自特工██。特工██具备特殊的跨层面感知天赋，在多次高风险溯源实验、近距离观测高阶异常（009、011溯血钢）的过程中，多次在意识深层捕捉到一种笼罩一切的、模糊的“本源轮廓”。</p >
+
+<p>根据特工██口述记录：</p >
+
+<div class="record-box interview-box">
+<p>“我看不见它，听不到它，没有图像，没有声音。但每当我清醒的时候，意识深处会摸到一层东西。所有异常的规则，都从那一处蔓延出来。它在那里，我确定它就在那里。”</p >
+</div>
+
+<p>高层采信这份口述证词，结合所有异常都拥有一套独立、自洽的非现实规则，且异常之间存在微弱跨个体共鸣现象，推定存在一个源头——也就是000，是它将这些规则载体投放到现实世界。</p >
+
+<p class="big-text">质疑派（部分核心研究员）：</p >
+<p>000只是一个方便归类的假想概念，并不真实存在。</p >
+
+<p>反对者核心论点：没有任何仪器捕捉到000、没有可复现的观测现象、所有溯源探测实验全部失败。特工██的感知，完全可以解释为长期接触大量精神类、因果类异常后产生的认知幻觉、认知畸变，属于特工本身受异常污染带来的主观错觉，且其是否是██自身的谎言都无从而知，不能作为客观证据。</p >
+
+<div class="record-box interview-box">
+<p class="big-text">【附录：录音材料｜编号REC-000-07，研讨会议录音节选】</p >
+<p>时间：██/██/████<br>
+参与人：████（质疑派首席研究员）、████（项目主管，支持假说）</p >
+
+<p>【████（研究员，冷静，略带疲惫）】<br>
+“我们必须区分‘好用的假说’和‘真实存在的事物’。我们手里只有一堆零散的异常，它们各自有自己的规则，仅此而已。我们找不到它们同源的硬性证据，只有特工██单方面的意识感知。特工长期和009绑定，长期暴露在情绪辐射之下，还多次近距离观测激活状态下的溯血钢，他的感知本身就已经不可靠了。<br>
+我们所有探测实验全部失败，不是因为000太强、超出探测，而是它根本不存在。我们只是为了解释一大堆没法归类的怪东西，凭空捏出来一个叫000的源头。这不是科研，是用神创论去填补我们认知的空白。”</p >
+
+<p>【项目主管】<br>
+“那你怎么解释不同异常之间会出现共鸣？不同异象的生效底层有隐隐相通的脉络。如果完全独立随机诞生，这种跨实体的联动不该出现。”</p >
+
+<p>【████（研究员，语气加重）】<br>
+“联动本身也可以是巧合！或者这些异常本身的规则刚好在某一个维度耦合。耦合不等于同源！我们不能拿这种模糊的关联性，去佐证一个完全无法验证的高维造物主。只要没有任何可测量的信号，000就永远只是猜想。我们投入大量算力、资源去寻找一个只存在于某个人意识里的东西，本身就是在浪费收容部的资源。我反对将‘000存在’当成既定事实写进核心档案。”</p >
+
+<p>【项目主管】<br>
+“高层没有把它定为定论，只是作为主流工作假说。特工██的感知多次在事故前提前预警，他感知到‘源头躁动’的时候，后续确实出现新异常投放。这份参考价值，不能直接全盘否定。”</p >
+
+<p>【████（研究员，沉默片刻）】<br>
+“预警同样可以用别的逻辑解释。我保留我的意见。在拿到仪器可记录的客观证据之前，我不会承认000真实存在。”</p >
+
+<p>录音结束标记</p >
+</div>
+
+<p>000本身不具备传统意义上的“意识”或者主观善恶。它投放异常是无目的、无计划的随机行为，没有目标，没有偏好。它不会主动摧毁人类，也不会庇护任何实体；它只是持续、随机地向现实世界丢下一套套独立自洽的怪异规则。</p >
+
+<p>异常被压制、休眠、归零之后，承载的规则并不会消失，会重新回流，回归至未知之处</p >
+
+<p class="big-text">实验记录（全部实验结论：失败）</p >
+
+<div class="record-box experiment-box">
+<p class="big-text">实验000-T01｜锚定探测实验</p >
+<p>实验目的：使用████高维脉冲探测器，尝试捕获000的信号特征，锁定它在现实空间的投影坐标。</p >
+<p>过程：探测器开机，预设扫描频段覆盖所有已归档异常的共鸣频率，启动全域扫描。开机11分钟后，探测器硬盘内全部存储文件，自动改写为杂乱无章的异象碎片文本。现场操作员同步出现共通幻视：无数编号档案漂浮在灰白虚空之中。</p >
+<p>终止事件：主探测屏幕浮现一行白色文字：你在寻找规则的来源。设备电路板无物理损伤，但全部探测模块永久失效，无法维修。</p >
+<p>结论：直接探测行为会被异常规则反噬，探测设备本身被同化，无法采集目标信号。</p >
+</div>
+
+<div class="record-box experiment-box">
+<p class="big-text">实验000-T02｜数学建模推演实验</p >
+<p>实验目的：构造偏微分拓扑方程组，输入全部异常样本参数，反向拟合，推导出000的投放规律与基础性质。</p >
+<p>过程：超级算力集群连续运行29天，持续导入收容日志、触发参数、事故记录。方程组持续产生大量自相矛盾的解，每一次即将收敛，就会凭空新增无法定义的变量，模型持续崩坏。</p >
+
+<p class="big-text">附录笔记（████首席研究员，质疑派）</p >
+<p>我们在用随机投放出来的碎片，去推算投放者。样本本身就是无序产物，我们试图给无序找一个源头，本质上是我们自己思维的执念。就算模型跑通，我们也无法证明解对应的东西真实存在。</p >
+<p>结论：基于现有现实科学框架，无法推演000。建模项目永久封存，不再追加算力预算。</p >
+</div>
+
+<div class="record-box experiment-box">
+<p class="big-text">实验000-T03<span class="corrupt-text" data-corrupt-text>████</span></p >
+<p><span class="corrupt-text" data-corrupt-text>[数据删除]</span></p >
+</div>
+
+<div class="record-box experiment-box">
+<p class="big-text">实验000-T04｜反向溯源链路实验</p >
+<p>实验目的：借助009情绪辐射作为媒介，沿着异常共鸣链路逆向追踪，尝试追溯至投放源头。</p >
+<p>过程：可控解除009磁场压制，引导它释放满强度情绪共鸣，架设信号追踪链路，顺着波动溯源。</p >
+<p>现象记录：追踪信号一路回溯，在抵达理论预估源头节点前，路径无限分叉，铺开无数平行的异象分支。随行观测特工██口述，在意识深处看见无数版本的档案、无数从未出现过的异常编号。</p >
+<p>风险预警触发：特工██快速出现认知解离，实验紧急叫停。</p >
+<p>结论：溯源路径是无限分岔的迷宫，不存在直达投放本源的通路。继续实验将直接造成观测者认知彻底崩溃，同类溯源实验永久封禁。</p >
+</div>
+
+<p class="big-text">收容部最高权限批注</p >
+<p>我们记录被投放到这个现实里的怪异规则。</p >
+<p>一部分人相信有一位投放者，一部分人认为这只是无序的巧合。</p >
+<p>我们称之为“梦”，不是世界虚假，是这些闯入现实的事物，荒诞如梦。</p >
+<p>Somnium，是假说，是恐惧，是我们永远无法证实，也无法证伪的谜。</p >
+
+</div>
+
+    <nav class="page-nav">
+        <a id="navList" href="list.html?from=000:navList">档案列表</a>
+        <span class="nav-spacer"></span>
+    </nav>
+
+<div class="crash-overlay" id="crashOverlay" aria-hidden="true">
+    <div class="crash-noise"></div>
+    <div class="crash-message" id="crashMessage">███已介入修正</div>
+</div>
+
+<div class="gate" id="gate" aria-hidden="true">
+    <div class="gate-panel">
+        <div class="gate-title">000 · 最高权限验证</div>
+        <input class="gate-input" id="gateInput" type="password" placeholder="请输入访问密码" autocomplete="off">
+        <div class="gate-actions"><button id="gateConfirm" type="button">确认</button></div>
+        <div class="gate-error" id="gateError"></div>
+    </div>
+</div>
+
+<div class="memetic" id="memetic" aria-hidden="true">
+    <div class="memetic-panel">
+        <div class="memetic-title" id="memeticTitle">正在检验权限</div>
+        <div class="memetic-track"><div class="memetic-fill" id="memeticFill"></div></div>
+        <div class="memetic-meta"><span id="memeticStatus">正在检验身份等级信息</span><span id="memeticPct">0/100</span></div>
+        <img class="memetic-img" id="memeticImg" src="000-memetic-agent.jpg" alt="">
+    </div>
+</div>
+
+<div class="enter-flash" id="enterFlash" aria-hidden="true"></div>
+
+<div class="enter-crash" id="enterCrash" aria-hidden="true">
+    <div class="crash-noise"></div>
+</div>
+
+<script>
+/* 站内导航：折叠式返回——要么回目录，要么回会话里最初始的那个超链接位置 */
+(function () {
+    "use strict";
+    var KEY = "scx.session";
+    var RESTORE = "scx.restore";
+    var here = location.pathname.split("/").pop() || "index.html";
+    var isArchive = /^\d{3}\.html$/i.test(here);
+    var isList = here === "list.html";
+    var root = document.scrollingElement || document.documentElement;
+
+    function read(k) { try { return JSON.parse(sessionStorage.getItem(k) || "null"); } catch (e) { return null; } }
+    function write(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    function drop(k) { try { sessionStorage.removeItem(k); } catch (e) {} }
+    function base(href) { try { return new URL(href, location.href).pathname.split("/").pop() || "index.html"; } catch (e) { return ""; } }
+    function plain(ev) { return !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && !ev.altKey && (ev.button === undefined || ev.button === 0); }
+    function scrollerOf(el) {
+        var n = el.parentElement;
+        while (n && n !== document.body && n !== document.documentElement) {
+            var st = getComputedStyle(n);
+            if (/(auto|scroll)/.test(st.overflowY) && n.scrollHeight > n.clientHeight + 1) { return n; }
+            n = n.parentElement;
+        }
+        return root;
+    }
+    function pointOf(a) {
+        var sc = scrollerOf(a);
+        return { anchor: a.id || "", top: sc === root ? 0 : (sc.scrollTop || 0), y: window.pageYOffset || 0 };
+    }
+    function withPage(p, info) {
+        var o = { page: p.page !== undefined ? p.page : info.page };
+        o.anchor = p.anchor !== undefined ? p.anchor : (info.anchor || "");
+        o.top = p.top !== undefined ? p.top : (typeof info.top === "number" ? info.top : 0);
+        o.y = p.y !== undefined ? p.y : (typeof info.y === "number" ? info.y : 0);
+        return o;
+    }
+
+    /* 1. 记录超链接：目录入口；档案间跳转只保留会话里第一个链接位置 */
+    document.addEventListener("click", function (ev) {
+        var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+        if (!a || a.id === "backBtn" || !plain(ev) || a.target === "_blank") { return; }
+        var raw = a.getAttribute("href") || "";
+        if (!raw || raw.charAt(0) === "#" || raw.indexOf("javascript:") === 0) { return; }
+        var to = base(raw);
+        var s = read(KEY) || {};
+
+        if (isList && /^\d{3}\.html$/i.test(to)) {
+            s = { list: pointOf(a), origin: null };                 /* 目录 → 档案：开新会话 */
+        } else if (isArchive && to === "list.html") {
+            drop(KEY); return;                                       /* 档案 → 目录：结束会话 */
+        } else if (isArchive && /^\d{3}\.html$/i.test(to)) {
+            if (!s.origin) { s.origin = withPage({ page: here }, pointOf(a)); }
+            if (!s.list) { s.list = { anchor: "", top: 0, y: 0 }; }
+        } else {
+            return;
+        }
+        write(KEY, s);
+    }, true);
+
+    /* 2. 返回键只有两个目标：目录，或最初始的那个超链接位置 */
+    var backBtn = document.getElementById("backBtn");
+    if (backBtn) {
+        var s = read(KEY);
+        var target, info;
+        if (isArchive && s && s.origin && s.origin.page !== here) {
+            target = s.origin.page;
+            info = s.origin;
+        } else {
+            target = isList ? "index.html" : "list.html";
+            info = s && s.list ? s.list : null;
+        }
+        backBtn.setAttribute("href", target);
+        backBtn.addEventListener("click", function (ev) {
+            if (!plain(ev)) { return; }
+            if (info) { write(RESTORE, withPage({ page: target }, info)); }
+            else { drop(RESTORE); }
+        });
+    }
+
+    /* 3. 回到目标页后，恢复当初点下链接时的滚动位置 */
+    var pending = read(RESTORE);
+    drop(RESTORE);
+    if (pending && pending.page === here) {
+        var apply = function () {
+            var el = pending.anchor ? document.getElementById(pending.anchor) : null;
+            if (el) {
+                var sc = scrollerOf(el);
+                if (sc !== root && typeof pending.top === "number") { sc.scrollTop = pending.top; }
+            }
+            if (typeof pending.y === "number") { window.scrollTo(0, pending.y); }
+        };
+        var run = function () { requestAnimationFrame(function () { requestAnimationFrame(apply); }); };
+        if (document.readyState === "complete") { run(); }
+        else { window.addEventListener("load", run); }
+    }
+})();
+</script>
+
+
+<script>
+/* 000：进入前权限验证 —— 正常密码走模因杀死剂加载流程；特殊密码全屏崩坏后直入原文 */
+(function () {
+    "use strict";
+    var NORMAL = "000960518";
+    var SPECIAL = "#006@꧁000﹡！";
+    window.__scx000Ready = false;          /* 崩坏脚本据此决定是否激活 */
+    window.__scx000Mode = "normal";        /* normal=正常密码原样；hidden=隐藏密码：原文+末尾停留3秒崩坏 */
+
+    var gate = document.getElementById("gate");
+    var input = document.getElementById("gateInput");
+    var confirmBtn = document.getElementById("gateConfirm");
+    var error = document.getElementById("gateError");
+    var memetic = document.getElementById("memetic");
+    var mTitle = document.getElementById("memeticTitle");
+    var mFill = document.getElementById("memeticFill");
+    var mPct = document.getElementById("memeticPct");
+    var mStatus = document.getElementById("memeticStatus");
+    var mImg = document.getElementById("memeticImg");
+    var enterFlash = document.getElementById("enterFlash");
+    var enterCrash = document.getElementById("enterCrash");
+    if (!gate || !input || !confirmBtn || !error || !memetic || !enterFlash || !enterCrash) { return; }
+
+    function show(el) { el.classList.add("is-on"); el.setAttribute("aria-hidden", "false"); }
+    function hide(el) { el.classList.remove("is-on"); el.setAttribute("aria-hidden", "true"); }
+    function unlock() {
+        window.__scx000Ready = true;
+        document.body.classList.remove("is-locked");
+    }
+
+    document.body.classList.add("is-locked");
+    show(gate);
+    setTimeout(function () { input.focus(); }, 0);
+
+    function submit() {
+        var v = input.value;
+        if (v === NORMAL) { normalFlow(); }
+        else if (v === SPECIAL) { specialFlow(); }
+        else { error.textContent = "密码错误"; input.select(); }
+    }
+
+    function normalFlow() {
+        hide(gate);
+        show(memetic);
+        var steps = [
+            [0,   "正在检验权限",           "正在建立安全连接"],
+            [12,  "正在检验身份等级信息",   "正在检验权限"],
+            [25,  "正在施加模因杀死剂因素", "正在施加模因杀死剂因素"],
+            [38,  "正在施加模因杀死剂因素", "正在施加模因杀死剂因素"],
+            [46,  "模因样本暴露中…",       "正在施加模因杀死剂因素"],
+            [60,  "等待生命体征反馈…",     "正在施加模因杀死剂因素"],
+            [76,  "检测到生命体征未消失",   "检测到生命体征未消失"],
+            [90,  "权限通过",               "权限通过"],
+            [100, "权限通过",               "权限校验完成"]
+        ];
+        var i = 0;
+        function step() {
+            if (i >= steps.length) {
+                setTimeout(function () {
+                    hide(memetic);
+                    mImg.classList.remove("is-on");
+                    unlock();
+                    window.scrollTo(0, 0);
+                }, 700);
+                return;
+            }
+            var s = steps[i++];
+            mFill.style.width = s[0] + "%";
+            mPct.textContent = s[0] + "/100";
+            mStatus.textContent = s[1];
+            mTitle.textContent = s[2];
+            if (s[0] === 38) { mImg.classList.add("is-on"); }
+            var delay = (s[0] === 46) ? 2600 : (s[0] === 60 ? 1200 : 420);
+            setTimeout(step, delay);
+        }
+        setTimeout(step, 350);
+    }
+
+    function specialFlow() {
+        hide(gate);
+        window.__scx000Mode = "hidden";
+        show(enterFlash);                       /* 1. 屏幕闪烁 */
+        setTimeout(function () {
+            hide(enterFlash);
+            show(enterCrash);                   /* 2. 花屏 */
+            setTimeout(function () {
+                hide(enterCrash);
+                unlock();                       /* 3. 进入干净的原文档案 */
+                window.scrollTo(0, 0);
+            }, 1200);
+        }, 750);
+    }
+
+    confirmBtn.addEventListener("click", submit);
+    input.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter") { submit(); }
+    });
+})();
+</script>
+
+<script>
+/* 000：越接近底部越崩坏；触底后清空屏幕并回到封面 */
+(function () {
+    "use strict";
+    var body = document.body;
+    var overlay = document.getElementById("crashOverlay");
+    var message = document.getElementById("crashMessage");
+    var scope = document.querySelector(".dok-body") || body;
+    if (!overlay || !message) { return; }
+
+    var chars = "█▓▒░@#$%&*<>/[]{}=+~^?01";
+    var nodes = [];
+    var walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, {
+        acceptNode: function (n) {
+            var el = n.parentElement;
+            if (!el || /SCRIPT|STYLE/.test(el.tagName)) { return NodeFilter.FILTER_REJECT; }
+            if (el.closest && el.closest("[data-corrupt-text]")) { return NodeFilter.FILTER_REJECT; }
+            if (!n.nodeValue || !n.nodeValue.trim()) { return NodeFilter.FILTER_REJECT; }
+            return NodeFilter.FILTER_ACCEPT;
+        }
+    });
+    var n;
+    while ((n = walker.nextNode())) {
+        nodes.push({ node: n, original: n.nodeValue });
+    }
+    function scramble(ratio) {
+        for (var i = 0; i < nodes.length; i++) {
+            var src = nodes[i].original;
+            var out = "";
+            for (var j = 0; j < src.length; j++) {
+                var c = src.charAt(j);
+                if (c !== " " && c !== "\n" && Math.random() < ratio) {
+                    out += chars.charAt(Math.floor(Math.random() * chars.length));
+                } else { out += c; }
+            }
+            nodes[i].node.nodeValue = out;
+        }
+    }
+    function restore() {
+        for (var i = 0; i < nodes.length; i++) { nodes[i].node.nodeValue = nodes[i].original; }
+    }
+
+    var level = 0;
+    var crashed = false;
+    var hiddenBottomTimer = null;
+    function progress() {
+        var max = (document.scrollingElement || document.documentElement);
+        var range = Math.max(1, max.scrollHeight - max.clientHeight);
+        return Math.min(1, Math.max(0, (window.pageYOffset || max.scrollTop || 0) / range));
+    }
+    function update() {
+        if (!window.__scx000Ready) { return; }
+        if (crashed) { return; }
+        var p = progress();
+
+        /* 隐藏密码路径：全文保持干净原文，读到最后一页后停留 3 秒才崩坏 */
+        if (window.__scx000Mode === "hidden") {
+            if (p >= 0.985) {
+                if (!hiddenBottomTimer) {
+                    hiddenBottomTimer = setTimeout(function () { crash(); }, 3000);
+                }
+            } else if (hiddenBottomTimer) {
+                clearTimeout(hiddenBottomTimer);
+                hiddenBottomTimer = null;
+            }
+            return;
+        }
+
+        /* 正常密码路径：原有逐级崩坏与触底即崩坏，保持不变 */
+        var next = p >= 0.94 ? 3 : (p >= 0.72 ? 2 : (p >= 0.45 ? 1 : 0));
+        if (next !== level) {
+            level = next;
+            body.setAttribute("data-corrupt", String(level));
+            scramble([0, 0.06, 0.18, 0.42][level]);
+        }
+        if (p >= 0.985) { crash(); }
+    }
+    function crash() {
+        if (crashed) { return; }
+        crashed = true;
+        try {
+            sessionStorage.removeItem("scx.session");
+            sessionStorage.removeItem("scx.restore");
+            sessionStorage.removeItem("scx.nav");
+            sessionStorage.removeItem("scx.nav.returnedFrom");
+        } catch (e) {}
+        scramble(1);
+        overlay.classList.add("is-on");
+        overlay.setAttribute("aria-hidden", "false");
+        setTimeout(function () {
+            body.classList.add("is-crashing");
+            body.removeAttribute("data-corrupt");
+            restore();
+            overlay.classList.add("is-cleared");
+            message.textContent = "███已介入修正";
+        }, 620);
+        setTimeout(function () { location.href = "index.html"; }, 2100);
+    }
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+})();
+</script>
+
+</body>
+</html>
