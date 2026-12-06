@@ -61,6 +61,52 @@
             font-weight:bold;
             margin:18px 0 8px;
         }
+        /* 次级栏目标题：与主栏目同属一个章节，不再用同等大字 */
+        .sub-text{
+            font-size:20px;
+            color:#dcdcdc;
+            font-weight:bold;
+            margin:16px 0 6px;
+        }
+        /* 记录框内的条目标题：隶属于实验/访谈框，不做大字提醒 */
+        .box-title{
+            font-size:17px;
+            color:#eee;
+            font-weight:bold;
+            letter-spacing:1px;
+            margin:0 0 10px;
+        }
+        /* 框内子标题：隶属于某个实验条目，层级低于框标题 */
+        .box-sub{
+            font-size:15px;
+            color:#ccc;
+            font-weight:bold;
+            margin:14px 0 6px;
+        }
+        /* 实验中的子实验 / 子条目：重点加粗标出 */
+        .exp-sub{
+            font-weight:bold;
+            color:#fff;
+        }
+        /* 大实验标题：提行大字，独立于记录框上方 */
+        .exp-title{
+            font-size:21px;
+            color:#fff;
+            font-weight:bold;
+            letter-spacing:1px;
+            margin:18px 0 8px;
+        }
+        /* 对话与采访：说话人重点加粗，便于区分 */
+        .speaker{
+            font-weight:bold;
+            color:#ffd08a;
+        }
+        /* 收容状态警示：红色粗体 */
+        .warning{
+            color:#ff3333;
+            font-weight:bold;
+            text-shadow:0 0 12px rgba(255,40,40,.45);
+        }
         p{
             margin-bottom:14px;
         }
@@ -104,7 +150,9 @@
             margin:16px 0;
             border-radius:2px;
         }
-        .record-box .big-text:first-child{margin-top:0;}
+        .record-box .big-text:first-child,
+        .record-box .box-title:first-child{margin-top:0;}
+        .record-box .exp-title:first-child{margin-top:0;}
         .record-box p:last-child{margin-bottom:0;}
 
         /* ---------- 损坏 / 乱码样式 ---------- */
@@ -157,7 +205,8 @@
 
         /* ---------- 崩溃覆盖层 ---------- */
         .crash-overlay{
-            position:fixed;inset:0;z-index:9999;
+            position:fixed;top:0;left:0;right:0;bottom:0;z-index:9999;
+            width:100%;height:100%;min-height:100vh;min-height:100dvh;
             background:#000;opacity:0;pointer-events:none;
             display:flex;align-items:center;justify-content:center;
             transition:opacity .18s linear;
@@ -190,9 +239,14 @@
 
 
         /* ---------- 000：进入前最高权限验证 ---------- */
-        body.is-locked{overflow:hidden;}
+        body.is-locked{overflow:hidden;overscroll-behavior:contain;}
+        /* 锁定期间正文一律不可见：即使移动端键盘顶起视口、遮罩没盖满也不会提前泄出档案 */
+        body.is-locked > *:not(.gate):not(.memetic):not(.enter-flash):not(.enter-crash):not(.crash-overlay){
+            visibility:hidden !important;
+        }
         .gate{
-            position:fixed;inset:0;z-index:10000;
+            position:fixed;top:0;left:0;right:0;bottom:0;z-index:10000;
+            width:100%;height:100%;min-height:100vh;min-height:100dvh;
             background:#050505;
             display:flex;align-items:center;justify-content:center;
             opacity:0;pointer-events:none;transition:opacity .25s ease;
@@ -223,7 +277,8 @@
 
         /* ---------- 模因杀死剂验证加载条 ---------- */
         .memetic{
-            position:fixed;inset:0;z-index:10010;
+            position:fixed;top:0;left:0;right:0;bottom:0;z-index:10010;
+            width:100%;height:100%;min-height:100vh;min-height:100dvh;
             background:#050505;
             display:flex;align-items:center;justify-content:center;
             opacity:0;pointer-events:none;transition:opacity .25s ease;
@@ -269,14 +324,16 @@
 
         /* ---------- 特殊密码：全屏崩坏后直入原文 ---------- */
         .enter-crash{
-            position:fixed;inset:0;z-index:10020;
+            position:fixed;top:0;left:0;right:0;bottom:0;z-index:10020;
+            width:100%;height:100%;min-height:100vh;min-height:100dvh;
             background:#000;opacity:0;pointer-events:none;
             transition:opacity .12s linear;
         }
         .enter-crash.is-on{opacity:1;pointer-events:auto;}
         .enter-crash .crash-noise{position:absolute;inset:0;}
         .enter-flash{
-            position:fixed;inset:0;z-index:10015;
+            position:fixed;top:0;left:0;right:0;bottom:0;z-index:10015;
+            width:100%;height:100%;min-height:100vh;min-height:100dvh;
             background:#000;opacity:0;pointer-events:none;
         }
         .enter-flash.is-on{
@@ -290,7 +347,7 @@
 
     </style>
 </head>
-<body>
+<body class="is-locked">
     <div class="nav-bar">
         <a id="backBtn" class="back" href="list.html">← 返回</a >
     </div>
@@ -306,16 +363,15 @@
 
 <div class="dok-body">
 
-<p class="big-text">收容状态</p >
-<p>不可收容。不存在可以限制、隔绝、封存000的手段。所有收容尝试、封锁协议、维度隔离预案全部宣告失效。本档案仅为观测推论汇总，000的客观存在性在收容研究部内部存在巨大争议，无任何可复现、可实证的探测数据。</p >
+<p><span class="warning">不可收容。</span>不存在可以限制、隔绝、封存000的手段。所有收容尝试、封锁协议、维度隔离预案全部宣告失效。本档案仅为观测推论汇总，000的客观存在性在收容研究部内部存在巨大争议，无任何可复现、可实证的探测数据。</p >
 
-<p class="big-text">档案前置注释</p >
+<p class="big-text">归档注释</p >
 <p>《梦闻录（SomniumCodex）》归档全部异常实体、异象、因果畸变、异次元领域，主流假说认为其根源全部追溯至000。</p >
 
 <p>000被冠以代号“梦”<br>
 000向外投放的异常个体、异常规则具备梦幻般的特质：出现毫无预兆、能力猎奇怪异、生效逻辑跳脱常规科学框架，随机、不可预判，如同荒诞的幻梦。</p >
 
-<p class="big-text">假说定义：</p >
+<p class="big-text">假说：</p >
 <p>000是一位高维造世级存在，它自主向外投放承载特殊规则的异常实体，投放时机、投放位置、赋予异常的能力完全无规律。异常的能力大多脱离现有物理、化学、因果科学体系，但本身内部自洽，拥有属于自己一套固定逻辑。</p >
 
 <p>所有实体全部是000投放的规则载体。投放行为没有明确目的，没有好恶倾向，没有可识别的意图。</p >
@@ -327,7 +383,7 @@
 
 <p>收容内部分成两大派系：</p >
 
-<p class="big-text">支持假说派（高层主流观点）：</p >
+<p class="sub-text">支持假说派（高层主流观点）：</p >
 <p>000真实存在。</p >
 
 <p>唯一的支撑来源来自特工██。特工██具备特殊的跨层面感知天赋，在多次高风险溯源实验、近距离观测高阶异常（009、011溯血钢）的过程中，多次在意识深层捕捉到一种笼罩一切的、模糊的“本源轮廓”。</p >
@@ -340,30 +396,30 @@
 
 <p>高层采信这份口述证词，结合所有异常都拥有一套独立、自洽的非现实规则，且异常之间存在微弱跨个体共鸣现象，推定存在一个源头——也就是000，是它将这些规则载体投放到现实世界。</p >
 
-<p class="big-text">质疑派（部分核心研究员）：</p >
+<p class="sub-text">质疑派（部分核心研究员）：</p >
 <p>000只是一个方便归类的假想概念，并不真实存在。</p >
 
 <p>反对者核心论点：没有任何仪器捕捉到000、没有可复现的观测现象、所有溯源探测实验全部失败。特工██的感知，完全可以解释为长期接触大量精神类、因果类异常后产生的认知幻觉、认知畸变，属于特工本身受异常污染带来的主观错觉，且其是否是██自身的谎言都无从而知，不能作为客观证据。</p >
 
 <div class="record-box interview-box">
-<p class="big-text">【附录：录音材料｜编号REC-000-07，研讨会议录音节选】</p >
+<p class="box-title">【附录：录音材料｜编号REC-000-07，研讨会议录音节选】</p >
 <p>时间：██/██/████<br>
 参与人：████（质疑派首席研究员）、████（项目主管，支持假说）</p >
 
-<p>【████（研究员，冷静，略带疲惫）】<br>
+<p><span class="speaker">【████（研究员，冷静，略带疲惫）】</span><br>
 “我们必须区分‘好用的假说’和‘真实存在的事物’。我们手里只有一堆零散的异常，它们各自有自己的规则，仅此而已。我们找不到它们同源的硬性证据，只有特工██单方面的意识感知。特工长期和009绑定，长期暴露在情绪辐射之下，还多次近距离观测激活状态下的溯血钢，他的感知本身就已经不可靠了。<br>
 我们所有探测实验全部失败，不是因为000太强、超出探测，而是它根本不存在。我们只是为了解释一大堆没法归类的怪东西，凭空捏出来一个叫000的源头。这不是科研，是用神创论去填补我们认知的空白。”</p >
 
-<p>【项目主管】<br>
+<p><span class="speaker">【项目主管】</span><br>
 “那你怎么解释不同异常之间会出现共鸣？不同异象的生效底层有隐隐相通的脉络。如果完全独立随机诞生，这种跨实体的联动不该出现。”</p >
 
-<p>【████（研究员，语气加重）】<br>
+<p><span class="speaker">【████（研究员，语气加重）】</span><br>
 “联动本身也可以是巧合！或者这些异常本身的规则刚好在某一个维度耦合。耦合不等于同源！我们不能拿这种模糊的关联性，去佐证一个完全无法验证的高维造物主。只要没有任何可测量的信号，000就永远只是猜想。我们投入大量算力、资源去寻找一个只存在于某个人意识里的东西，本身就是在浪费收容部的资源。我反对将‘000存在’当成既定事实写进核心档案。”</p >
 
-<p>【项目主管】<br>
+<p><span class="speaker">【项目主管】</span><br>
 “高层没有把它定为定论，只是作为主流工作假说。特工██的感知多次在事故前提前预警，他感知到‘源头躁动’的时候，后续确实出现新异常投放。这份参考价值，不能直接全盘否定。”</p >
 
-<p>【████（研究员，沉默片刻）】<br>
+<p><span class="speaker">【████（研究员，沉默片刻）】</span><br>
 “预警同样可以用别的逻辑解释。我保留我的意见。在拿到仪器可记录的客观证据之前，我不会承认000真实存在。”</p >
 
 <p>录音结束标记</p >
@@ -376,7 +432,7 @@
 <p class="big-text">实验记录（全部实验结论：失败）</p >
 
 <div class="record-box experiment-box">
-<p class="big-text">实验000-T01｜锚定探测实验</p >
+<p class="exp-title">实验000-T01｜锚定探测实验</p >
 <p>实验目的：使用████高维脉冲探测器，尝试捕获000的信号特征，锁定它在现实空间的投影坐标。</p >
 <p>过程：探测器开机，预设扫描频段覆盖所有已归档异常的共鸣频率，启动全域扫描。开机11分钟后，探测器硬盘内全部存储文件，自动改写为杂乱无章的异象碎片文本。现场操作员同步出现共通幻视：无数编号档案漂浮在灰白虚空之中。</p >
 <p>终止事件：主探测屏幕浮现一行白色文字：你在寻找规则的来源。设备电路板无物理损伤，但全部探测模块永久失效，无法维修。</p >
@@ -384,22 +440,22 @@
 </div>
 
 <div class="record-box experiment-box">
-<p class="big-text">实验000-T02｜数学建模推演实验</p >
+<p class="exp-title">实验000-T02｜数学建模推演实验</p >
 <p>实验目的：构造偏微分拓扑方程组，输入全部异常样本参数，反向拟合，推导出000的投放规律与基础性质。</p >
 <p>过程：超级算力集群连续运行29天，持续导入收容日志、触发参数、事故记录。方程组持续产生大量自相矛盾的解，每一次即将收敛，就会凭空新增无法定义的变量，模型持续崩坏。</p >
 
-<p class="big-text">附录笔记（████首席研究员，质疑派）</p >
+<p class="box-sub">附录笔记（████首席研究员，质疑派）</p >
 <p>我们在用随机投放出来的碎片，去推算投放者。样本本身就是无序产物，我们试图给无序找一个源头，本质上是我们自己思维的执念。就算模型跑通，我们也无法证明解对应的东西真实存在。</p >
 <p>结论：基于现有现实科学框架，无法推演000。建模项目永久封存，不再追加算力预算。</p >
 </div>
 
 <div class="record-box experiment-box">
-<p class="big-text">实验000-T03<span class="corrupt-text" data-corrupt-text>████</span></p >
+<p class="exp-title">实验000-T03<span class="corrupt-text" data-corrupt-text>████</span></p >
 <p><span class="corrupt-text" data-corrupt-text>[数据删除]</span></p >
 </div>
 
 <div class="record-box experiment-box">
-<p class="big-text">实验000-T04｜反向溯源链路实验</p >
+<p class="exp-title">实验000-T04｜反向溯源链路实验</p >
 <p>实验目的：借助009情绪辐射作为媒介，沿着异常共鸣链路逆向追踪，尝试追溯至投放源头。</p >
 <p>过程：可控解除009磁场压制，引导它释放满强度情绪共鸣，架设信号追踪链路，顺着波动溯源。</p >
 <p>现象记录：追踪信号一路回溯，在抵达理论预估源头节点前，路径无限分叉，铺开无数平行的异象分支。随行观测特工██口述，在意识深处看见无数版本的档案、无数从未出现过的异常编号。</p >

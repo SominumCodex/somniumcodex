@@ -61,6 +61,46 @@
             font-weight:bold;
             margin:18px 0 8px;
         }
+        /* 次级栏目标题：与主栏目同属一个章节，不再用同等大字 */
+        .sub-text{
+            font-size:20px;
+            color:#dcdcdc;
+            font-weight:bold;
+            margin:16px 0 6px;
+        }
+        /* 记录框内的条目标题：隶属于实验/访谈框，不做大字提醒 */
+        .box-title{
+            font-size:17px;
+            color:#eee;
+            font-weight:bold;
+            letter-spacing:1px;
+            margin:0 0 10px;
+        }
+        /* 框内子标题：隶属于某个实验条目，层级低于框标题 */
+        .box-sub{
+            font-size:15px;
+            color:#ccc;
+            font-weight:bold;
+            margin:14px 0 6px;
+        }
+        /* 实验中的子实验 / 子条目：重点加粗标出 */
+        .exp-sub{
+            font-weight:bold;
+            color:#fff;
+        }
+        /* 大实验标题：提行大字，独立于记录框上方 */
+        .exp-title{
+            font-size:21px;
+            color:#fff;
+            font-weight:bold;
+            letter-spacing:1px;
+            margin:18px 0 8px;
+        }
+        /* 对话与采访：说话人重点加粗，便于区分 */
+        .speaker{
+            font-weight:bold;
+            color:#ffd08a;
+        }
         p{
             margin-bottom:14px;
         }
@@ -105,6 +145,8 @@
             border-radius:2px;
         }
         .record-box .big-text:first-child{margin-top:0;}
+        .record-box .box-title:first-child{margin-top:0;}
+        .record-box .exp-title:first-child{margin-top:0;}
         .record-box p:last-child{margin-bottom:0;}
 
     </style>
@@ -136,16 +178,18 @@
 <p class="big-text">收容失效措施</p >
 <p>检测到该实体发生电磁感应，立马启动最高戒备状态，探测005-1的电磁感应，定位并保护005-1，疏散005路线上所有人类，直至005重新陷入休眠状态，必要时将005-1带至005-N</p >
 
-<div class="record-box experiment-box"><p class="big-text">实验1</p >
-<p>物理攻击与干涉测试<br>
-实验1-A：D级人员使用战术刀具连续穿刺休眠状态005，无实质性伤害，伤口瞬间愈合。</p >
-<p>实验1-B：使用重火力将005躯体炸碎。碎块在短时间内迅速重组，未造成任何实质损伤。</p >
-<p>实验1-C：在005追杀005-1时，D级人员试图开枪干涉。005瞬间转向并吞噬该人员，随后继续追杀005-1。判定：物理干涉将导致仇恨转移。</p >
+<div class="record-box experiment-box">
+<p class="exp-title">实验1</p >
+<p><span class="exp-sub">物理攻击与干涉测试</span><br>
+<span class="exp-sub">实验1-A：</span>D级人员使用战术刀具连续穿刺休眠状态005，无实质性伤害，伤口瞬间愈合。</p >
+<p><span class="exp-sub">实验1-B：</span>使用重火力将005躯体炸碎。碎块在短时间内迅速重组，未造成任何实质损伤。</p >
+<p><span class="exp-sub">实验1-C：</span>在005追杀005-1时，D级人员试图开枪干涉。005瞬间转向并吞噬该人员，随后继续追杀005-1。判定：物理干涉将导致仇恨转移。</p >
 </div>
 
-<div class="record-box experiment-box"><p class="big-text">实验2</p >
-<p>实验2-A（跨区域逃亡）：005-1乘坐客机逃往大洋彼岸，6小时后，005出现在005-1藏匿处，005-1死亡。</p >
-<p>实验2-B（高空隔离）：005-1被直升机带至万米高空。005追踪至地面垂直位置后，无视重力，呈黄色丝带状垂直逆流而上，穿透飞行器，005-1死亡</p >
+<div class="record-box experiment-box">
+<p class="exp-title">实验2</p >
+<p><span class="exp-sub">实验2-A（跨区域逃亡）：</span>005-1乘坐客机逃往大洋彼岸，6小时后，005出现在005-1藏匿处，005-1死亡。</p >
+<p><span class="exp-sub">实验2-B（高空隔离）：</span>005-1被直升机带至万米高空。005追踪至地面垂直位置后，无视重力，呈黄色丝带状垂直逆流而上，穿透飞行器，005-1死亡</p >
 </div>
 
 <p class="big-text">附录：</p >
@@ -159,7 +203,7 @@
 <p>专项救援小队【绿宝石】已成立。<br>
 小队职责：营救005-1、测绘005-N内部地图。必要时申请调动<a class="internal-link" id="l006" href="006.html?from=005:l006">006-游梦</a >协同救援。备注：若本次降临的006无降临，本次救援行动延期。</p >
 
-<div class="record-box interview-box"><p class="big-text">遗留在005-N第6层的记录仪录音</p >
+<div class="record-box interview-box"><p class="box-title">遗留在005-N第6层的记录仪录音</p >
 <p>"我们迷路了……楼梯位置完全是随机的，该死，这地图根本没有作用，他是活得，整个迷宫都在移动，该死这墙面上全是类似005的人脸，这个墙面全是那该死的胶体，手感简直糟糕透了，我们还能活下来吗"</p >
 </div>
 

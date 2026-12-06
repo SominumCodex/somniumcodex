@@ -61,6 +61,46 @@
             font-weight:bold;
             margin:18px 0 8px;
         }
+        /* 次级栏目标题：与主栏目同属一个章节，不再用同等大字 */
+        .sub-text{
+            font-size:20px;
+            color:#dcdcdc;
+            font-weight:bold;
+            margin:16px 0 6px;
+        }
+        /* 记录框内的条目标题：隶属于实验/访谈框，不做大字提醒 */
+        .box-title{
+            font-size:17px;
+            color:#eee;
+            font-weight:bold;
+            letter-spacing:1px;
+            margin:0 0 10px;
+        }
+        /* 框内子标题：隶属于某个实验条目，层级低于框标题 */
+        .box-sub{
+            font-size:15px;
+            color:#ccc;
+            font-weight:bold;
+            margin:14px 0 6px;
+        }
+        /* 实验中的子实验 / 子条目：重点加粗标出 */
+        .exp-sub{
+            font-weight:bold;
+            color:#fff;
+        }
+        /* 大实验标题：提行大字，独立于记录框上方 */
+        .exp-title{
+            font-size:21px;
+            color:#fff;
+            font-weight:bold;
+            letter-spacing:1px;
+            margin:18px 0 8px;
+        }
+        /* 对话与采访：说话人重点加粗，便于区分 */
+        .speaker{
+            font-weight:bold;
+            color:#ffd08a;
+        }
         p{
             margin-bottom:14px;
         }
@@ -105,6 +145,8 @@
             border-radius:2px;
         }
         .record-box .big-text:first-child{margin-top:0;}
+        .record-box .box-title:first-child{margin-top:0;}
+        .record-box .exp-title:first-child{margin-top:0;}
         .record-box p:last-child{margin-bottom:0;}
 
     </style>
@@ -168,28 +210,28 @@
 <p class="big-text">情绪对应材质异变体系</p >
 <p>经收容局全域情绪模拟实验定型，011对各类负面情绪仅触发自身材质性质改写</p >
 
-<p class="big-text">1. 【愤怒】</p >
+<p class="sub-text">1. 【愤怒】</p >
 <p>吸收暴怒、暴戾、杀意外溢情绪后，炭黑钢材表层结构活化，渗出高活性腐蚀液。</p >
 
 <p>自身材质转为强腐蚀物性，可溶解常规金属与有机体。</p >
 
-<p class="big-text">2. 【恐惧】</p >
+<p class="sub-text">2. 【恐惧】</p >
 <p>吸收恐惧、绝望、惊悚情绪后，原本固态致密钢材解构重组，整体化为纯黑流动液态合金</p >
 
-<p class="big-text">3. 【嫉妒】</p >
+<p class="sub-text">3. 【嫉妒】</p >
 <p>吸收嫉妒、攀比、恶意猜忌情绪后，011材质内部分子重构，整体携带高强度生物剧毒属性。</p >
 
 <p>钢材本身物理硬度不变、附着毒素特性。</p >
 
-<p class="big-text">4. 【悲伤】</p >
+<p class="sub-text">4. 【悲伤】</p >
 <p>吸收哀伤、低落、绝望情绪后，011材质变得极度亲和生物体液。</p >
 
 <p>对血液、体液吸附效率大幅提升</p >
 
-<p class="big-text">5. 【贪婪】</p >
+<p class="sub-text">5. 【贪婪】</p >
 <p>吸收贪婪、私欲、掠夺情绪后，钢材具备微量自主增殖特性，用于产出011使用</p >
 
-<p class="big-text">6. 【杀意】</p >
+<p class="sub-text">6. 【杀意】</p >
 <p>吸收纯粹杀意、杀戮欲望后，钢材刃口活性最大化，由该状态下011造成的伤口极难以愈合</p >
 
 <p>更多材质有待开发</p >
@@ -208,9 +250,9 @@
 
 <p>导致目标在当下时刻，被过去未具备的材质效果绝杀死亡。</p >
 
-<div class="record-box experiment-box"><p class="big-text">实验记录</p >
-<p>011-T01 基础情绪惰性归零测试</p >
-
+<p class="big-text">实验记录</p >
+<div class="record-box experiment-box">
+<p class="exp-title">011-T01 基础情绪惰性归零测试</p >
 <p>实验目的：验证011原生形态稳定性与情绪重置机制</p >
 
 <p>实验过程：将异变后的011置于绝对真空无情绪舱室静置72小时。</p >
@@ -218,9 +260,10 @@
 <p>实验结果：所有腐蚀、液态、增殖、固化、毒素特性全部消退，材质彻底恢复纯黑炭黑原生形态，无任何异常活性。</p >
 
 <p>实验结论：无情绪环境可强制重置011所有临时异常物性</p >
+</div>
 
-<p>011-T02 情绪物性隔离测试</p >
-
+<div class="record-box experiment-box">
+<p class="exp-title">011-T02 情绪物性隔离测试</p >
 <p>实验目的：验证情绪异变改变材质性质</p >
 
 <p>实验过程：分别导入愤怒、恐惧、嫉妒单一情绪，对同一因果绑定目标进行对照测试</p >
@@ -228,9 +271,10 @@
 <p>实验结果：不同情绪仅改变最终致死方式（腐蚀、液化、毒素），回溯触发时间、判定优先级、生效速度完全一致。</p >
 
 <p>实验结论：011体系固定不变，情绪仅负责改写“致死属性”，不改写规则。</p >
+</div>
 
-<p>011-T03 重大事故</p >
-
+<div class="record-box experiment-box">
+<p class="exp-title">011-T03 重大事故</p >
 <p>实验目的：测试011材质弹头的常规杀伤效果，未认知其因果改写能力</p >
 
 <p>实验过程：</p >
@@ -268,6 +312,7 @@
         <a id="navList" href="list.html?from=011:navList">档案列表</a>
         <span class="nav-spacer"></span>
         <a id="navPrev" href="010.html?from=011:navPrev">← 010 - 净界</a>
+        <a id="navNext" href="012.html?from=011:navNext">012 - 生日快乐 →</a>
     </nav>
 
 <script>

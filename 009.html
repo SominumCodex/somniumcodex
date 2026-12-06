@@ -61,6 +61,46 @@
             font-weight:bold;
             margin:18px 0 8px;
         }
+        /* 次级栏目标题：与主栏目同属一个章节，不再用同等大字 */
+        .sub-text{
+            font-size:20px;
+            color:#dcdcdc;
+            font-weight:bold;
+            margin:16px 0 6px;
+        }
+        /* 记录框内的条目标题：隶属于实验/访谈框，不做大字提醒 */
+        .box-title{
+            font-size:17px;
+            color:#eee;
+            font-weight:bold;
+            letter-spacing:1px;
+            margin:0 0 10px;
+        }
+        /* 框内子标题：隶属于某个实验条目，层级低于框标题 */
+        .box-sub{
+            font-size:15px;
+            color:#ccc;
+            font-weight:bold;
+            margin:14px 0 6px;
+        }
+        /* 实验中的子实验 / 子条目：重点加粗标出 */
+        .exp-sub{
+            font-weight:bold;
+            color:#fff;
+        }
+        /* 大实验标题：提行大字，独立于记录框上方 */
+        .exp-title{
+            font-size:21px;
+            color:#fff;
+            font-weight:bold;
+            letter-spacing:1px;
+            margin:18px 0 8px;
+        }
+        /* 对话与采访：说话人重点加粗，便于区分 */
+        .speaker{
+            font-weight:bold;
+            color:#ffd08a;
+        }
         p{
             margin-bottom:14px;
         }
@@ -105,6 +145,8 @@
             border-radius:2px;
         }
         .record-box .big-text:first-child{margin-top:0;}
+        .record-box .box-title:first-child{margin-top:0;}
+        .record-box .exp-title:first-child{margin-top:0;}
         .record-box p:last-child{margin-bottom:0;}
 
     </style>
@@ -170,14 +212,16 @@
 
 <p>特工██必须维持极强的心理防线，长期承接009极端情绪，若心态失守，有极高概率出现精神紊乱、情绪崩盘乃至彻底精神崩溃。</p >
 
-<div class="record-box experiment-box"><p class="big-text">实验记录</p >
-
-<p class="big-text">实验1：情绪感染能力实验</p >
+<p class="big-text">实验记录</p >
+<div class="record-box experiment-box">
+<p class="exp-title">实验1：情绪感染能力实验</p >
 <p>目的：测定009情绪辐射扩散范围、感染强度、情绪传导特性及残留影响</p >
 
 <p>过程：解除部分磁场限制，梯度控制活动空间，由特工██实时观测009情绪状态，记录范围内实验体情绪变化、行为波动，验证情绪辐射的传播规律与生效阈值</p >
+</div>
 
-<p class="big-text">实验2：磁场干扰压制实验</p >
+<div class="record-box experiment-box">
+<p class="exp-title">实验2：磁场干扰压制实验</p >
 <p>目的：测定磁场对009灵体能力的压制效果、临界阈值与约束极限</p >
 
 <p>过程：逐步调节封闭房间磁场强度，由特工██持续反馈009漂浮、飞行、穿墙能力的受限状态，记录完全限制与部分限制的磁场参数，确立标准收容磁场数值</p >

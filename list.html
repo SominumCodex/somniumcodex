@@ -60,7 +60,7 @@
             display:flex;
             flex-direction:column;
             gap:12px;
-            text-align:center;
+            text-align:left;
         }
         .side-list a{
             color:#bbb;
@@ -154,7 +154,7 @@
                 flex-direction:column;
                 height:auto;
                 min-height:100vh;
-                background:#111;
+                background:#080808;
             }
             /* 侧栏盒子透明化，让欢迎栏能插到白线与档案之间 */
             .sidebar{display:contents;}
@@ -176,19 +176,23 @@
             }
             .main{
                 order:3;
+                flex:none;
                 width:100%;
-                padding:0 20px 8px;
+                padding:0 20px 0;
                 overflow:visible;
                 justify-content:flex-start;
                 background:#080808;
             }
             .main-inner{max-width:none;}
             .main-inner h2{margin-bottom:8px;}
+            .main-inner p{margin-bottom:0;}
             .main-inner br{display:none;}
             .side-list{
                 order:4;
-                width:100%;
-                padding:0 20px 32px;
+                width:max-content;
+                max-width:calc(100% - 40px);
+                margin:0 auto;
+                padding:0 0 32px;
                 background:#080808;
                 display:grid;
                 grid-template-columns:1fr;
@@ -272,7 +276,7 @@
             <div class="side-top-title">
                 <div class="side-big">梦闻录</div>
                 <div class="side-small">SomniumCodex</div>
-                <div class="side-desc">档案 000–011</div>
+                <div class="side-desc">档案 000–012</div>
             </div>
             <div class="line"></div>
             <div class="side-list">
@@ -287,6 +291,7 @@
                 <a id="a009" href="009.html?from=list:a009">009 - 思魂</a >
                 <a id="a010" href="010.html?from=list:a010">010 - 净界</a >
                 <a id="a011" href="011.html?from=list:a011">011 - 溯血钢</a >
+                <a id="a012" href="012.html?from=list:a012">012 - 生日快乐</a >
             </div>
         </div>
         <div class="main">

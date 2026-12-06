@@ -61,6 +61,46 @@
             font-weight:bold;
             margin:18px 0 8px;
         }
+        /* 次级栏目标题：与主栏目同属一个章节，不再用同等大字 */
+        .sub-text{
+            font-size:20px;
+            color:#dcdcdc;
+            font-weight:bold;
+            margin:16px 0 6px;
+        }
+        /* 记录框内的条目标题：隶属于实验/访谈框，不做大字提醒 */
+        .box-title{
+            font-size:17px;
+            color:#eee;
+            font-weight:bold;
+            letter-spacing:1px;
+            margin:0 0 10px;
+        }
+        /* 框内子标题：隶属于某个实验条目，层级低于框标题 */
+        .box-sub{
+            font-size:15px;
+            color:#ccc;
+            font-weight:bold;
+            margin:14px 0 6px;
+        }
+        /* 实验中的子实验 / 子条目：重点加粗标出 */
+        .exp-sub{
+            font-weight:bold;
+            color:#fff;
+        }
+        /* 大实验标题：提行大字，独立于记录框上方 */
+        .exp-title{
+            font-size:21px;
+            color:#fff;
+            font-weight:bold;
+            letter-spacing:1px;
+            margin:18px 0 8px;
+        }
+        /* 对话与采访：说话人重点加粗，便于区分 */
+        .speaker{
+            font-weight:bold;
+            color:#ffd08a;
+        }
         p{
             margin-bottom:14px;
         }
@@ -105,6 +145,8 @@
             border-radius:2px;
         }
         .record-box .big-text:first-child{margin-top:0;}
+        .record-box .box-title:first-child{margin-top:0;}
+        .record-box .exp-title:first-child{margin-top:0;}
         .record-box p:last-child{margin-bottom:0;}
 
     </style>
@@ -159,11 +201,11 @@
 <p>出现飓风，部队迅速出动，目前无针对001的有效击退手段，部队连续后退，但在队伍的影响下，001提前离开，飓风消散</p >
 
 <div class="record-box interview-box">
-<p class="big-text">采访：</p >
+<p class="box-title">采访：</p >
 
-<p>部队目击者：我看到他了，我肯定，但是……我记不起来了，他就在那诡异的飓风中心，他身形算矮，但具体我记不得了，当时飓风散开，那些遮挡视线的杂质消散的时候我无意间瞥到了……为什么……记不起来了</p >
+<p><span class="speaker">部队目击者：</span>我看到他了，我肯定，但是……我记不起来了，他就在那诡异的飓风中心，他身形算矮，但具体我记不得了，当时飓风散开，那些遮挡视线的杂质消散的时候我无意间瞥到了……为什么……记不起来了</p >
 
-<p>被绑架幸存者：我当时在家里睡觉，听到迷迷糊糊的拍打的声音，我睁开眼睛的时候我已经在天上了！我那失重感突然袭来我在天上不知所措！但我看到了，因为在天上，那个东西太可怕了，但我记不起来了，可能这太荒诞了，我根本没有那个心思去留意长相……</p >
+<p><span class="speaker">被绑架幸存者：</span>我当时在家里睡觉，听到迷迷糊糊的拍打的声音，我睁开眼睛的时候我已经在天上了！我那失重感突然袭来我在天上不知所措！但我看到了，因为在天上，那个东西太可怕了，但我记不起来了，可能这太荒诞了，我根本没有那个心思去留意长相……</p >
 
 <p>据多名目击者采访发现，初步判断001具有逆模因能力……</p >
 </div>

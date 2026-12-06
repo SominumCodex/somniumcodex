@@ -61,6 +61,46 @@
             font-weight:bold;
             margin:18px 0 8px;
         }
+        /* 次级栏目标题：与主栏目同属一个章节，不再用同等大字 */
+        .sub-text{
+            font-size:20px;
+            color:#dcdcdc;
+            font-weight:bold;
+            margin:16px 0 6px;
+        }
+        /* 记录框内的条目标题：隶属于实验/访谈框，不做大字提醒 */
+        .box-title{
+            font-size:17px;
+            color:#eee;
+            font-weight:bold;
+            letter-spacing:1px;
+            margin:0 0 10px;
+        }
+        /* 框内子标题：隶属于某个实验条目，层级低于框标题 */
+        .box-sub{
+            font-size:15px;
+            color:#ccc;
+            font-weight:bold;
+            margin:14px 0 6px;
+        }
+        /* 实验中的子实验 / 子条目：重点加粗标出 */
+        .exp-sub{
+            font-weight:bold;
+            color:#fff;
+        }
+        /* 大实验标题：提行大字，独立于记录框上方 */
+        .exp-title{
+            font-size:21px;
+            color:#fff;
+            font-weight:bold;
+            letter-spacing:1px;
+            margin:18px 0 8px;
+        }
+        /* 对话与采访：说话人重点加粗，便于区分 */
+        .speaker{
+            font-weight:bold;
+            color:#ffd08a;
+        }
         p{
             margin-bottom:14px;
         }
@@ -105,6 +145,8 @@
             border-radius:2px;
         }
         .record-box .big-text:first-child{margin-top:0;}
+        .record-box .box-title:first-child{margin-top:0;}
+        .record-box .exp-title:first-child{margin-top:0;}
         .record-box p:last-child{margin-bottom:0;}
 
     </style>
@@ -130,7 +172,7 @@
 <p>004出现时，会矗立在门前保持静止并观测004-A，004会观察004-A的情绪变化，若004意识到004-A发现自己则会马上进行攻击，在不确认004-A是否处于清醒状态则会靠近观察</p >
 <p>但无论其存在多久，白天都不会在物理世界留下任何脚印、指纹或监控影像。</p >
 
-<div class="record-box interview-box"><p class="big-text">幸存者口述记录</p >
+<div class="record-box interview-box"><p class="box-title">幸存者口述记录</p >
 <p>幸存者 名：████<br>
 性别：女<br>
 口述：当时他就在我面前，我半夜突然睁开了一下眼睛，发现门前有个身影，那不属于家里任何一个成员的，我很害怕，我强装镇静，怕他察觉到我醒了。过了一会我感觉到眼前的光线被遮挡住了，他贴在我脸旁！！幸好我的孩子，他突然想要上厕所便打开了我的房门，谢天谢地！我活下来了……</p >
@@ -151,7 +193,8 @@
 在闭眼装睡期间，004-A 感觉到极度强烈的压迫感。由于未获取到清醒确认，004 并未立刻击杀目标，最终 004-A 在极度恐惧中熬过整夜。<br>
 次日勘察：次日白天，004-A 检查房间，门锁完好，门前地面无任何脚印、灰尘扰动痕迹，监控无异常记录。</p >
 
-<div class="record-box experiment-box"><p class="big-text">实验</p >
+<div class="record-box experiment-box">
+<p class="exp-title">实验</p >
 <p>给疑似被选中者装置高敏心率贴片、脑电波仪及微型GPS定位器等精密仪器<br>
 实验环境： 密闭房间</p >
 <p>时间：02:00:00（平稳期）<br>
@@ -188,11 +231,11 @@
 <p>“这是第7个了。没有监控，没有尸体。如果只看房间，你会以为这个人凭空蒸发了。
 只有在数据后台，你才能看到那根在02:06:01瞬间拉平的死亡线。它没有给他任何反抗的机会，甚至连一具尸体都不留给现实世界。我们连他到底遭遇了什么物理性攻击都不知道，就好像他整个人被现实世界‘抹除’了。”</p >
 
-<div class="record-box interview-box"><p class="big-text">观察行动：行动代号"梦呓"</p >
+<div class="record-box interview-box"><p class="box-title">观察行动：行动代号"梦呓"</p >
 <p>特工<a class="internal-link" id="l006" href="006.html?from=004:l006">游梦</a>介入实验，游梦脱离媒介，以能量体闯入房间<br>
 试验过程：检测游梦能量体存在，进行对峙，30分钟左右，游梦能量体消失，疑似湮灭，实验终止，武装人员闯入房间</p >
 
-<p>特工游梦口述：那玩意根本不可观察，甚至我被察觉到了！我就在天花板上，他就突然抬头朝我这个方向看，我都要吓死了，然后突然就朝我这冲过来，我差一点就死掉了，他抓住我，那种感觉不像是手在抓我，然后我就没了……</p >
+<p><span class="speaker">特工游梦口述：</span>那玩意根本不可观察，甚至我被察觉到了！我就在天花板上，他就突然抬头朝我这个方向看，我都要吓死了，然后突然就朝我这冲过来，我差一点就死掉了，他抓住我，那种感觉不像是手在抓我，然后我就没了……</p >
 </div>
 
 <p class="big-text">梦呓行动失败，针对004对策：</p >

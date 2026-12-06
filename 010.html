@@ -61,6 +61,46 @@
             font-weight:bold;
             margin:18px 0 8px;
         }
+        /* 次级栏目标题：与主栏目同属一个章节，不再用同等大字 */
+        .sub-text{
+            font-size:20px;
+            color:#dcdcdc;
+            font-weight:bold;
+            margin:16px 0 6px;
+        }
+        /* 记录框内的条目标题：隶属于实验/访谈框，不做大字提醒 */
+        .box-title{
+            font-size:17px;
+            color:#eee;
+            font-weight:bold;
+            letter-spacing:1px;
+            margin:0 0 10px;
+        }
+        /* 框内子标题：隶属于某个实验条目，层级低于框标题 */
+        .box-sub{
+            font-size:15px;
+            color:#ccc;
+            font-weight:bold;
+            margin:14px 0 6px;
+        }
+        /* 实验中的子实验 / 子条目：重点加粗标出 */
+        .exp-sub{
+            font-weight:bold;
+            color:#fff;
+        }
+        /* 大实验标题：提行大字，独立于记录框上方 */
+        .exp-title{
+            font-size:21px;
+            color:#fff;
+            font-weight:bold;
+            letter-spacing:1px;
+            margin:18px 0 8px;
+        }
+        /* 对话与采访：说话人重点加粗，便于区分 */
+        .speaker{
+            font-weight:bold;
+            color:#ffd08a;
+        }
         p{
             margin-bottom:14px;
         }
@@ -105,6 +145,8 @@
             border-radius:2px;
         }
         .record-box .big-text:first-child{margin-top:0;}
+        .record-box .box-title:first-child{margin-top:0;}
+        .record-box .exp-title:first-child{margin-top:0;}
         .record-box p:last-child{margin-bottom:0;}
 
     </style>
@@ -145,14 +187,14 @@
 
 <p class="big-text">核心异常特性</p >
 
-<p class="big-text">1. 净界液化立场</p >
+<p class="sub-text">1. 净界液化立场</p >
 <p>010上方两米、半径1.5米半球形区域内，恒定维持液化立场。</p >
 
 <p>只要活体生物进入立场范围，该生物构成自身的全部物质会同步转化为液态，基础物质组分、化学结构完全没有发生改变，仅物相由固态直接转变为液态，不存在分子层面的解离。</p >
 
 <p>生物身上附着的衣物、随身物品也会一同跟随本体转化为液态。立场没有筛选有机/无机物的区分效果，目标范围内该个体的一切组成物质统一转为液态。</p >
 
-<p class="big-text">2. 异界定向传送</p >
+<p class="sub-text">2. 异界定向传送</p >
 <p>液化完成瞬间，010会自主触发标准抽水运作音效。</p >
 
 <p>所有生成的液态物质将被瞬间吸入底部通道，定向传送至未知异次元空间。</p >
@@ -174,9 +216,9 @@
 
 <p>该领域环境极度凶险，无已知可行进入、返航、勘探安全方案，禁止一切深入探索计划。</p >
 
-<div class="record-box experiment-box"><p class="big-text">实验记录</p >
-<p>010立场液化性质验证实验</p >
-
+<p class="big-text">实验记录</p >
+<div class="record-box experiment-box">
+<p class="exp-title">010立场液化性质验证实验</p >
 <p>实验编号：010-T01</p >
 
 <p>实验对象：D级活体实验人员</p >
@@ -196,8 +238,10 @@
 <p>实验结论：</p >
 
 <p>010的能力不是分解、消解目标，仅强制改写目标的物态，将固体物质转化为同成分液体，该效应稳定无差别生效于目标个体的全部物质。</p >
+</div>
 
-<p class="big-text">范围边界精准测定实验</p >
+<div class="record-box experiment-box">
+<p class="exp-title">范围边界精准测定实验</p >
 <p>实验编号：010-T02</p >
 
 <p>实验目的：确认立场精准半径、垂直生效高度，验证三米警戒区合理性</p >
@@ -215,8 +259,8 @@
 <p>预设三米全域禁入警戒区具备极高安全冗余，可完全规避误触风险，收容规范予以永久保留。</p >
 </div>
 
-<div class="record-box interview-box"><p class="big-text">特工观测备注</p >
-<p>特工██ 口述记录</p >
+<div class="record-box interview-box"><p class="box-title">特工观测备注</p >
+<p><span class="speaker">特工██ 口述记录</span></p >
 
 <p>010是外观最普通、致死效率最极致的异常器物。</p >
 

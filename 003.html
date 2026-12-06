@@ -61,6 +61,46 @@
             font-weight:bold;
             margin:18px 0 8px;
         }
+        /* 次级栏目标题：与主栏目同属一个章节，不再用同等大字 */
+        .sub-text{
+            font-size:20px;
+            color:#dcdcdc;
+            font-weight:bold;
+            margin:16px 0 6px;
+        }
+        /* 记录框内的条目标题：隶属于实验/访谈框，不做大字提醒 */
+        .box-title{
+            font-size:17px;
+            color:#eee;
+            font-weight:bold;
+            letter-spacing:1px;
+            margin:0 0 10px;
+        }
+        /* 框内子标题：隶属于某个实验条目，层级低于框标题 */
+        .box-sub{
+            font-size:15px;
+            color:#ccc;
+            font-weight:bold;
+            margin:14px 0 6px;
+        }
+        /* 实验中的子实验 / 子条目：重点加粗标出 */
+        .exp-sub{
+            font-weight:bold;
+            color:#fff;
+        }
+        /* 大实验标题：提行大字，独立于记录框上方 */
+        .exp-title{
+            font-size:21px;
+            color:#fff;
+            font-weight:bold;
+            letter-spacing:1px;
+            margin:18px 0 8px;
+        }
+        /* 对话与采访：说话人重点加粗，便于区分 */
+        .speaker{
+            font-weight:bold;
+            color:#ffd08a;
+        }
         p{
             margin-bottom:14px;
         }
@@ -105,6 +145,8 @@
             border-radius:2px;
         }
         .record-box .big-text:first-child{margin-top:0;}
+        .record-box .box-title:first-child{margin-top:0;}
+        .record-box .exp-title:first-child{margin-top:0;}
         .record-box p:last-child{margin-bottom:0;}
 
     </style>
@@ -135,25 +177,28 @@
 
 <p>003-1在后续收容活动中表现优良，特准003-1在██-██部内获取最高自由活动权，但不可随意外出，不可在普通群众中暴露自己，若被观测到，使用B级记忆清除剂防止扩大影响</p >
 
-<div class="record-box experiment-box"><p class="big-text">对于003-1的身体机能测试：</p >
-<p>实验1</p >
-<p>A：下肢动能与承重极限测试<br>
+<p class="big-text">对于003-1的身体机能测试：</p >
+<div class="record-box experiment-box">
+<p class="exp-title">实验1</p >
+<p><span class="exp-sub">A：下肢动能与承重极限测试</span><br>
 要求003-1在特制的高强度压力板上进行连续起跳<br>
 实验结果：单腿瞬间起跳的峰值压力达到4500公斤。<br>
 连续起跳50次后，003-1未表现出明显的体力透支，但体温会急剧升高至42℃，需要通过休息进行散热。且在每一次的跳跃，003-1都会产生来自腿部的6级疼痛<br>
 备注：若不是特别危险行动，不适用将003-1投入战斗</p >
 
-<p>B：动能折射与空中姿态修正<br>
+<p><span class="exp-sub">B：动能折射与空中姿态修正</span><br>
 在标准150米长的封闭回廊内，测试003-1在空中的连续变向能力。<br>
 实验现象：003-1起跳后，能在0.5秒内通过脚部触碰墙壁进行三次以上变向。特工发现，她的腿部弹簧结构能在瞬间产生极高的扭矩，导致她触碰过的混凝土墙面直接粉碎性龟裂。<br>
 实验结果：003-1在空中具备类似“穿甲弹”的直线贯穿力，一旦锁定方向，极难被常规掩体阻挡。</p >
+</div>
 
-<p>实验2<br>
-对003-1的组织结构研究，利用███复制关于003-1的腿部组织<br>
+<div class="record-box experiment-box">
+<p class="exp-title">实验2</p >
+<p>对003-1的组织结构研究，利用███复制关于003-1的腿部组织<br>
 实验过程：在复制过程003-1产生强烈的厌恶感，对这一过程有强烈排斥感并表示不会再想做第二次</p >
-<p>A：解剖<br>
+<p><span class="exp-sub">A：解剖</span><br>
 其腿部内部无骨骼与常规肌肉纤维，完全由一种致密的“螺旋状弹性蛋白”构成，外部覆盖高强度角质层。</p >
-<p>B：细胞研究<br>
+<p><span class="exp-sub">B：细胞研究</span><br>
 其肌肉组织细胞在分离003-1后仍有较强活性（或许是███的副作用），并且表现出超乎常识的弹性，和坚韧性，细胞中有自然中不存在的细胞器，其功能类似线粒体，这或许与提供弹力的供能有关</p >
 </div>
 
@@ -174,13 +219,13 @@
 <p class="big-text">战术合作评估：</p >
 <p>鉴于 003-1 表现出的骇人动能（最高穿透力等同穿甲弹），及极强的空间折射跳跃能力，收容局高层批准其加入武装收容部。003-1 对此未表示异议，并在后续针对高危生物的收容行动中，作为战术诱饵与物理破门手，展现出极高的执行力与冷酷的战斗素养。</p >
 
-<div class="record-box interview-box"><p class="big-text">特工口供记录：</p >
-<p>特工：“我们在监控里看到，你当时明明可以跑掉，为什么突然往大楼里冲？”<br>
-003-1：“外面太空了。”<br>
-特工：“你进去是为了杀 003-2？他当时还有人类意识吗？”<br>
-003-1：“他求我的。”<br>
-特工：“你为什么不把他交给██？”<br>
-003-1（情绪出现微弱波动）：“进了解剖室，连个全尸都留不下。这栋大楼的审讯室最结实，在里面动手，他至少还能保留一具完整的尸体。行了，要关就关，别问了。”</p >
+<div class="record-box interview-box"><p class="box-title">特工口供记录：</p >
+<p><span class="speaker">特工：</span>“我们在监控里看到，你当时明明可以跑掉，为什么突然往大楼里冲？”<br>
+<span class="speaker">003-1：</span>“外面太空了。”<br>
+<span class="speaker">特工：</span>“你进去是为了杀 003-2？他当时还有人类意识吗？”<br>
+<span class="speaker">003-1：</span>“他求我的。”<br>
+<span class="speaker">特工：</span>“你为什么不把他交给██？”<br>
+<span class="speaker">003-1（情绪出现微弱波动）：</span>“进了解剖室，连个全尸都留不下。这栋大楼的审讯室最结实，在里面动手，他至少还能保留一具完整的尸体。行了，要关就关，别问了。”</p >
 </div>
 
     <nav class="page-nav">

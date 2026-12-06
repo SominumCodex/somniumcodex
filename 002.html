@@ -61,6 +61,46 @@
             font-weight:bold;
             margin:18px 0 8px;
         }
+        /* 次级栏目标题：与主栏目同属一个章节，不再用同等大字 */
+        .sub-text{
+            font-size:20px;
+            color:#dcdcdc;
+            font-weight:bold;
+            margin:16px 0 6px;
+        }
+        /* 记录框内的条目标题：隶属于实验/访谈框，不做大字提醒 */
+        .box-title{
+            font-size:17px;
+            color:#eee;
+            font-weight:bold;
+            letter-spacing:1px;
+            margin:0 0 10px;
+        }
+        /* 框内子标题：隶属于某个实验条目，层级低于框标题 */
+        .box-sub{
+            font-size:15px;
+            color:#ccc;
+            font-weight:bold;
+            margin:14px 0 6px;
+        }
+        /* 实验中的子实验 / 子条目：重点加粗标出 */
+        .exp-sub{
+            font-weight:bold;
+            color:#fff;
+        }
+        /* 大实验标题：提行大字，独立于记录框上方 */
+        .exp-title{
+            font-size:21px;
+            color:#fff;
+            font-weight:bold;
+            letter-spacing:1px;
+            margin:18px 0 8px;
+        }
+        /* 对话与采访：说话人重点加粗，便于区分 */
+        .speaker{
+            font-weight:bold;
+            color:#ffd08a;
+        }
         p{
             margin-bottom:14px;
         }
@@ -105,6 +145,8 @@
             border-radius:2px;
         }
         .record-box .big-text:first-child{margin-top:0;}
+        .record-box .box-title:first-child{margin-top:0;}
+        .record-box .exp-title:first-child{margin-top:0;}
         .record-box p:last-child{margin-bottom:0;}
 
     </style>
@@ -136,17 +178,20 @@
 待机期间发现目标将立马退出待机状态，攻击人类<br>
 若在苏醒后已经感染了人类，则在无目标状态将转换为002-1</p >
 
-<div class="record-box experiment-box"><p class="big-text">实验1</p >
+<div class="record-box experiment-box">
+<p class="exp-title">实验1</p >
 <p>将椅子状态的002-1与一名D级人员关在一个房间，要求该D级人员尝试破坏002-1，比如，敲打，锤子敲击<br>
 实验结果：在分贝没有超过85的情况下002-1无苏醒迹象，一旦超过85分贝，002-1迅速转化为002-2，并对D级人员攻击并转化为002-X</p >
 </div>
 
-<div class="record-box experiment-box"><p class="big-text">实验2</p >
+<div class="record-box experiment-box">
+<p class="exp-title">实验2</p >
 <p>对002-1进行激光无声攻击，破坏002-1，并在破坏后进行唤醒工作<br>
 实验结果：002-1破损程度达到70以上时，002-1无法苏醒，判断为生命消逝</p >
 </div>
 
-<div class="record-box experiment-box"><p class="big-text">实验3</p >
+<div class="record-box experiment-box">
+<p class="exp-title">实验3</p >
 <p>对002-X和002进行x光线检测<br>
 实验结果：发现002-X的每一处骨骼都完好无损，并以极其诡异的状态扭曲，支撑形态，而002本体内部无骨骼类似物体，像是其本身不是生物一样</p >
 </div>
