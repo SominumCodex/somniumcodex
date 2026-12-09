@@ -4,6 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>梦闻录 · 档案列表</title>
+    <script>
+    /* 首帧同步判定：从封面进入才播放进场动画。在 body 解析前锁定，避免列表先闪出 */
+    (function () {
+        "use strict";
+        var flag = "";
+        try {
+            flag = sessionStorage.getItem("scx.listAnim") || "";
+            sessionStorage.removeItem("scx.listAnim");
+        } catch (e) {}
+        var ref = "";
+        try {
+            ref = document.referrer ? (new URL(document.referrer).pathname.split("/").pop() || "") : "";
+        } catch (e) {}
+        if (flag === "1" || ref === "index.html") {
+            document.documentElement.className += " is-gating";
+        }
+    })();
+    </script>
     <style>
         * {margin:0;padding:0;box-sizing:border-box;font-family: "Microsoft Yahei", sans-serif;}
         body{
@@ -67,11 +85,13 @@
             text-decoration:none;
             font-size:15px;
             letter-spacing:2px;
-            transition:0.2s;
+            transform-origin:left center;
+            transition:color .2s ease, text-shadow .2s ease, transform .2s ease;
         }
         .side-list a:hover{
             color:#992222;
-            letter-spacing:4px;
+            text-shadow:0 0 10px rgba(153,34,34,.6);
+            transform:scale(1.15);
         }
         .main{
             flex:1;
@@ -229,6 +249,10 @@
             transition:opacity .35s ease, visibility .35s ease;
         }
         .check-gate.is-on{ opacity:1; visibility:visible; }
+        /* 首帧锁定：需要进场动画时，head 同步脚本在 body 解析前就加 is-gating，
+           让列表首帧即隐藏、加载门首帧即盖住，杜绝闪出列表的竞态 */
+        html.is-gating .wrap{visibility:hidden;}
+        html.is-gating .check-gate{opacity:1;visibility:visible;}
         .check-panel{
             width:360px;
             max-width:82vw;
@@ -276,7 +300,7 @@
             <div class="side-top-title">
                 <div class="side-big">梦闻录</div>
                 <div class="side-small">SomniumCodex</div>
-                <div class="side-desc">档案 000–012</div>
+                <div class="side-desc">档案 000–013</div>
             </div>
             <div class="line"></div>
             <div class="side-list">
@@ -292,6 +316,7 @@
                 <a id="a010" href="010.html?from=list:a010">010 - 净界</a >
                 <a id="a011" href="011.html?from=list:a011">011 - 溯血钢</a >
                 <a id="a012" href="012.html?from=list:a012">012 - 生日快乐</a >
+                <a id="a013" href="013.html?from=list:a013">013 - 死神</a >
             </div>
         </div>
         <div class="main">
@@ -434,19 +459,10 @@
 (function () {
     "use strict";
     var wrap = document.querySelector(".wrap");
-    if (!wrap) { return; }
+    if (!wrap) { document.documentElement.className = document.documentElement.className.replace(/\bis-gating\b/g, "").trim(); return; }
 
-    var flag = "";
-    try {
-        flag = sessionStorage.getItem("scx.listAnim") || "";
-        sessionStorage.removeItem("scx.listAnim");
-    } catch (e) {}
-    var ref = "";
-    try {
-        ref = document.referrer ? (new URL(document.referrer).pathname.split("/").pop() || "") : "";
-    } catch (e) {}
-
-    if (flag !== "1" && ref !== "index.html") { return; }
+    /* 是否播放由 head 同步脚本决定并写入 is-gating；此处仅读取，不再重复判定 */
+    if (!/(^|\s)is-gating(\s|$)/.test(document.documentElement.className)) { return; }
 
     var gate = document.getElementById("checkGate");
     var fill = document.getElementById("checkFill");
@@ -455,11 +471,20 @@
     var status = document.getElementById("checkStatus");
 
     function enter() {
+        /* 首帧解除锁定：列表显现并播放进场动画 */
+        document.documentElement.className = document.documentElement.className.replace(/\bis-gating\b/g, "").trim();
         var links = wrap.querySelectorAll(".side-list a");
         for (var i = 0; i < links.length; i++) {
             links[i].style.animationDelay = (0.16 + i * 0.045).toFixed(3) + "s";
         }
         wrap.classList.add("is-entering");
+        /* 动画播完后移除标记：itemIn 的 both 会锁住 transform，导致 hover 放大失效 */
+        setTimeout(function () {
+            wrap.classList.remove("is-entering");
+            for (var j = 0; j < links.length; j++) {
+                links[j].style.removeProperty("animation-delay");
+            }
+        }, 1500);
     }
 
     if (!gate || !fill || !pct || !text || !status) { enter(); return; }
