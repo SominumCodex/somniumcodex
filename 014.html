@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>梦闻录 | 014 - 蜂王</title>
+    <style>
+        * {margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft Yahei",sans-serif;}
+        body{
+            background:#080808;
+            color:#d8d8d8;
+            line-height:1.8;
+            padding-top:80px;
+            padding-left:40px;
+            padding-right:40px;
+            padding-bottom:40px;
+            font-size:18px;
+        }
+        .nav-bar{
+            position: fixed;
+            top:0;
+            left:0;
+            width:100%;
+            background:#111;
+            padding:12px 40px;
+            border-bottom:1px solid #282828;
+            z-index: 10;
+        }
+        .back{
+            display:inline-block;
+            color:#ffffff;
+            text-decoration:none;
+            font-size:16px;
+            padding:4px 0;
+        }
+        .back:hover{
+            color:#992222;
+        }
+        h1{
+            color:#fff;
+            font-size:30px;
+            letter-spacing:4px;
+            margin-bottom:8px;
+        }
+        .subtitle{
+            color:#888;
+            margin-bottom:15px;
+        }
+        hr{
+            border:none;
+            height:2px;
+            background:#e0e0e0;
+            margin:22px 0;
+        }
+        .info-line{
+            margin:6px 0;
+        }
+        .big-text{
+            font-size:24px;
+            color:#ffffff;
+            font-weight:bold;
+            margin:18px 0 8px;
+        }
+        /* 次级栏目标题：与主栏目同属一个章节，不再用同等大字 */
+        .sub-text{
+            font-size:20px;
+            color:#dcdcdc;
+            font-weight:bold;
+            margin:16px 0 6px;
+        }
+        /* 记录框内的条目标题：隶属于实验/访谈框，不做大字提醒 */
+        .box-title{
+            font-size:17px;
+            color:#eee;
+            font-weight:bold;
+            letter-spacing:1px;
+            margin:0 0 10px;
+        }
+        /* 框内子标题：隶属于某个实验条目，层级低于框标题 */
+        .box-sub{
+            font-size:15px;
+            color:#ccc;
+            font-weight:bold;
+            margin:14px 0 6px;
+        }
+        /* 实验中的子实验 / 子条目：重点加粗标出 */
+        .exp-sub{
+            font-weight:bold;
+            color:#fff;
+        }
+        /* 大实验标题：提行大字，独立于记录框上方 */
+        .exp-title{
+            font-size:21px;
+            color:#fff;
+            font-weight:bold;
+            letter-spacing:1px;
+            margin:18px 0 8px;
+        }
+        /* 大字警告：用于驳回、封存等最高级别结论 */
+        .warning-big{
+            font-size:26px;
+            color:#ff3333;
+            font-weight:bold;
+            letter-spacing:3px;
+            margin:22px 0 8px;
+            text-shadow:0 0 14px rgba(255,40,40,.55);
+        }
+        /* 对话与采访：说话人重点加粗，便于区分 */
+        .speaker{
+            font-weight:bold;
+            color:#ffd08a;
+        }
+        p{
+            margin-bottom:14px;
+        }
+        .del{
+            text-decoration: line-through;
+            color:#888;
+        }
+        a.internal-link{
+            color:#73b8ff;
+            text-decoration:none;
+        }
+        a.internal-link:hover{
+            color:#b6d8ff;
+        }
+        .page-nav{
+            margin-top:40px;
+            padding-top:18px;
+            border-top:1px solid #282828;
+            display:flex;
+            align-items:center;
+            gap:22px;
+            font-size:14px;
+            letter-spacing:1px;
+        }
+        .page-nav .nav-spacer{flex:1;}
+        .page-nav a{
+            color:#9a9a9a;
+            text-decoration:none;
+            transition:color .25s ease, letter-spacing .25s ease;
+        }
+        .page-nav a:hover{
+            color:#d8d8d8;
+            letter-spacing:2px;
+        }
+
+        /* ---------- 采访 / 实验记录框：白线边框 + 浅灰底 ---------- */
+        .record-box{
+            border:1px solid #e6e6e6;
+            background:rgba(210,210,210,0.09);
+            padding:14px 18px;
+            margin:16px 0;
+            border-radius:2px;
+        }
+        .record-box .big-text:first-child{margin-top:0;}
+        .record-box .box-title:first-child{margin-top:0;}
+        .record-box .exp-title:first-child{margin-top:0;}
+        .record-box p:last-child{margin-bottom:0;}
+
+    </style>
+</head>
+<body>
+    <div class="nav-bar">
+        <a id="backBtn" class="back" href="list.html">← 返回</a >
+    </div>
+
+    <h1 id="014">014-蜂王</h1>
+    <div class="subtitle">Somnium Codex · 异常实体档案</div>
+    <hr>
+
+    <p class="info-line">项目编号：014</p >
+    <p class="info-line">项目名称：蜂王</p >
+    <p class="info-line">收容等级：Euclid</p >
+    <hr>
+
+<p class="big-text">特殊收容措施：</p >
+
+<p>014收容于███半径90m的圆形收容间中央，允许014-1在收容间内自由移动。常规观测依靠布置在65米环线上的固定监控设备，维持观测距离稳定，控制实体保持点状形态。</p >
+
+<p>每周须投放约18斤肉类食物及8只活体动物。</p >
+
+<p>所有人员不得进入半径30米警戒线以内。目视交互实验须经审批；当014-1放大至人形时，人员仅可缓慢后撤撤离，禁止一切攻击与捕获操作，收容区域随即进入全面戒备状态。</p >
+
+<p class="big-text">描述：</p >
+
+<p>014外形类似胡蜂蜂巢，长4m，直径2.13m，整体呈封闭状，仅有一个直径40cm的可视出入口。其内部不可窥测，无法探查内部结构。</p >
+
+<p>巢穴内部存在大量附属实体014-1。014-1个体轮廓呈拟人态，表面覆盖暗黄与漆黑相间的几丁质硬壳，头部生有一对巨大复眼及一对发达、呈锯齿状的上颚。</p >
+
+<p>014-1具有巨大的中空腹部，其本身不需要进食；吞食食物实为将其储存于中空腹部，再带回巢穴。</p >
+
+<p>014-1具备空间认知扭曲危害，可通过改变观察者的视线来调整自身的坐标位置与体积；目前观测到的最大形态为2.3m高，最小可至2cm。</p >
+
+<p>014-1每日至少从014中现身，其中6只离开巢穴，围绕014在半径60m范围内进行巡逻与捕食。</p >
+
+<p>014-1不具备智慧，仅按本能执行巡逻、捕食与采集行为。</p >
+
+<p class="big-text">014-K：</p >
+
+<p>014内部存在唯一一只014-K，为014-1群体的蜂王，也是该实体的核心个体。014-K不会离开014，始终滞留于巢穴内部，无法被直接观测。</p >
+
+<p>014-K具备初级智慧，可理解人类语言并进行交流，但其本身不直接发声。014-K通过控制014-1实现交流：由014-K发出指令，被控制的014-1以口器下方的下颚快速颤动，产生具有节奏的振动声响，形成类似人类语言的谈话。</p >
+
+<p>参与交流的014-1本身不具备智慧，仅作为014-K的传声载体。一旦脱离014-K的控制，该014-1即停止此类发声，恢复无意识的巡逻与捕食行为。</p >
+
+<p class="big-text">实验记录</p >
+
+<div class="record-box experiment-box">
+
+<p class="exp-title">实验1 咬合力测试</p >
+
+<p>实验过程：将压力传感装置置于014-1的捕食路径上，记录其撕裂不同材质试块时的表现。</p >
+
+<p>现象：014-1上颚可轻易切断常规金属试块，断面呈锯齿状撕裂痕迹；传感器记录的峰值咬合力远超同体型地球生物。</p >
+
+<p>实验结果：确认014-1上颚具备极高破坏力，可有效撕裂猎物与常见障碍物。</p >
+
+<p>推测：锯齿状上颚与巨大复眼表明014-1为专职捕食的攻击型个体，其咬合力与体型放大能力结合后威胁显著。</p >
+
+</div>
+
+<div class="record-box experiment-box">
+
+<p class="exp-title">实验2 进食习性观察</p >
+
+<p>实验过程：按收容规范投放肉类与活体猎物，持续观测014-1的进食行为，并记录食物去向。</p >
+
+<p>现象：014-1捕获猎物后并不就地吞食消化，而是将食物整体吞入中空腹部；随后返回014巢穴，将储存的食物经出入口送入巢内。</p >
+
+<p>实验结果：014-1本身不进行消化，其吞食行为实为采集与运输，所有摄入物质均被带回巢穴。</p >
+
+<p>推测：014-1的中空腹部为特化的储食结构，进食行为服务于整个群体的供给，与蜂类工蜂的采集习性一致；巢穴内部的014-K及群体可能依赖此举获取养分。</p >
+
+</div>
+
+<div class="record-box experiment-box">
+
+<p class="exp-title">实验3 014-K交流测试</p >
+
+<p>实验过程：在获批的目视交互实验中，研究人员于安全距离外以语言向014-1提问，观察其反应并录制发声。</p >
+
+<p>现象：被提问的014-1停止巡逻，其口器下方的下颚出现快速颤动，发出具有节奏的振动声响；声响经解析后呈现与人类语言相似的语句结构。014-1本身无智慧表现，其应答内容经后续验证均来自014-K的授意。</p >
+
+<p>实验结果：确认014-K可借助控制014-1实现与人类的语言交流；014-1仅作为发声载体，不具备自主意识与理解能力。</p >
+
+<p>推测：014-K虽具初级智慧且不离开巢穴，但可通过操控群体个体感知外界并作出回应，巢穴出入口是其与外界交互的唯一通道。</p >
+
+</div>
+
+<p class="big-text">对话记录</p >
+
+<p>以下为实验3交流测试的问答实录。实验全程在30米警戒线外进行，研究人员通过收容间内部架设的传声筒交谈：提问语音经传声筒送入收容间，014-K借014-1发出的颤动声响亦经传声筒回传，全程无人员进入警戒线。应答经由014-K控制的014-1发出，发声由其口器下方的下颚颤动形成；014-1本身无智慧，仅作传声载体。记录中的「014-K」指发出指令的蜂王，「014-1」指被控制的传声个体。</p >
+
+<p>由于交流全程借传声筒在警戒线外完成，被控制的014-1保持在巢穴附近，未接近实验人员，也未表现出任何攻击行为。</p >
+
+<p><span class="speaker">研究人员：</span>你是什么？</p >
+
+<p><span class="speaker">014-1（014-K）：</span>王。里面的王。</p >
+
+<p><span class="speaker">研究人员：</span>你住在哪里？</p >
+
+<p><span class="speaker">014-1（014-K）：</span>里面。不出。黑，里面。</p >
+
+<p><span class="speaker">研究人员：</span>你能出来吗？</p >
+
+<p><span class="speaker">014-1（014-K）：</span>不出。它们出去。我，不出。</p >
+
+<p><span class="speaker">研究人员：</span>外面这些（指014-1）是你的？</p >
+
+<p><span class="speaker">014-1（014-K）：</span>我的。很多。听我的。</p >
+
+<p><span class="speaker">研究人员：</span>它们会说话吗？</p >
+
+<p><span class="speaker">014-1（014-K）：</span>不会。我，让它们说。借它的嘴。</p >
+
+<p><span class="speaker">研究人员：</span>你吃东西吗？</p >
+
+<p><span class="speaker">014-1（014-K）：</span>它们带回来。给我。肉。活的。</p >
+
+<p><span class="speaker">研究人员：</span>你要什么？</p >
+
+<p><span class="speaker">014-1（014-K）：</span>给。肉。多。里面冷。</p >
+
+<p>记录结论：014-K的表达以短句为主，词汇有限，符合初级智慧特征；其可理解问题意图并作出对应应答，且能明确区分自身与014-1、表达"不出巢穴"及"借014-1发声"的状态，验证了014-K借控制014-1与外界交流的设定。对话中未观察到014-1的任何自主意识表现。</p >
+
+<nav class="page-nav">
+        <a id="navList" href="list.html?from=014:navList">档案列表</a>
+        <span class="nav-spacer"></span>
+        <a id="navPrev" href="13.html?from=014:navPrev">← 013 - 死神</a>
+        <a id="navNext" href="15.html?from=014:navNext">015 - 驱虫 →</a>
+    </nav>
+
+<script>
+/* 站内导航：折叠式返回——要么回目录，要么回会话里最初始的那个超链接位置 */
+(function () {
+    "use strict";
+    var KEY = "scx.session";
+    var RESTORE = "scx.restore";
+    var here = location.pathname.split("/").pop() || "index.html";
+    var isArchive = /^\d{3}\.html$/i.test(here);
+    var isList = here === "list.html";
+    var root = document.scrollingElement || document.documentElement;
+
+    function read(k) { try { return JSON.parse(sessionStorage.getItem(k) || "null"); } catch (e) { return null; } }
+    function write(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    function drop(k) { try { sessionStorage.removeItem(k); } catch (e) {} }
+    function base(href) { try { return new URL(href, location.href).pathname.split("/").pop() || "index.html"; } catch (e) { return ""; } }
+    function plain(ev) { return !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && !ev.altKey && (ev.button === undefined || ev.button === 0); }
+    function scrollerOf(el) {
+        var n = el.parentElement;
+        while (n && n !== document.body && n !== document.documentElement) {
+            var st = getComputedStyle(n);
+            if (/(auto|scroll)/.test(st.overflowY) && n.scrollHeight > n.clientHeight + 1) { return n; }
+            n = n.parentElement;
+        }
+        return root;
+    }
+    function pointOf(a) {
+        var sc = scrollerOf(a);
+        return { anchor: a.id || "", top: sc === root ? 0 : (sc.scrollTop || 0), y: window.pageYOffset || 0 };
+    }
+    function withPage(p, info) {
+        var o = { page: p.page !== undefined ? p.page : info.page };
+        o.anchor = p.anchor !== undefined ? p.anchor : (info.anchor || "");
+        o.top = p.top !== undefined ? p.top : (typeof info.top === "number" ? info.top : 0);
+        o.y = p.y !== undefined ? p.y : (typeof info.y === "number" ? info.y : 0);
+        return o;
+    }
+
+    /* 1. 记录超链接：目录入口；档案间跳转只保留会话里第一个链接位置 */
+    document.addEventListener("click", function (ev) {
+        var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+        if (!a || a.id === "backBtn" || !plain(ev) || a.target === "_blank") { return; }
+        var raw = a.getAttribute("href") || "";
+        if (!raw || raw.charAt(0) === "#" || raw.indexOf("javascript:") === 0) { return; }
+        var to = base(raw);
+        var s = read(KEY) || {};
+
+        if (isList && /^\d{3}\.html$/i.test(to)) {
+            s = { list: pointOf(a), origin: null };                 /* 目录 → 档案：开新会话 */
+        } else if (isArchive && to === "list.html") {
+            drop(KEY); return;                                       /* 档案 → 目录：结束会话 */
+        } else if (isArchive && /^\d{3}\.html$/i.test(to)) {
+            if (!s.origin) { s.origin = withPage({ page: here }, pointOf(a)); }
+            if (!s.list) { s.list = { anchor: "", top: 0, y: 0 }; }
+        } else {
+            return;
+        }
+        write(KEY, s);
+    }, true);
+
+    /* 2. 返回键只有两个目标：目录，或最初始的那个超链接位置 */
+    var backBtn = document.getElementById("backBtn");
+    if (backBtn) {
+        var s = read(KEY);
+        var target, info;
+        if (isArchive && s && s.origin && s.origin.page !== here) {
+            target = s.origin.page;
+            info = s.origin;
+        } else {
+            target = isList ? "index.html" : "list.html";
+            info = s && s.list ? s.list : null;
+        }
+        backBtn.setAttribute("href", target);
+        backBtn.addEventListener("click", function (ev) {
+            if (!plain(ev)) { return; }
+            if (info) { write(RESTORE, withPage({ page: target }, info)); }
+            else { drop(RESTORE); }
+        });
+    }
+
+    /* 3. 回到目标页后，恢复当初点下链接时的滚动位置 */
+    var pending = read(RESTORE);
+    drop(RESTORE);
+    if (pending && pending.page === here) {
+        var apply = function () {
+            var el = pending.anchor ? document.getElementById(pending.anchor) : null;
+            if (el) {
+                var sc = scrollerOf(el);
+                if (sc !== root && typeof pending.top === "number") { sc.scrollTop = pending.top; }
+            }
+            if (typeof pending.y === "number") { window.scrollTo(0, pending.y); }
+        };
+        var run = function () { requestAnimationFrame(function () { requestAnimationFrame(apply); }); };
+        if (document.readyState === "complete") { run(); }
+        else { window.addEventListener("load", run); }
+    }
+})();
+</script>
+</body>
+</html>

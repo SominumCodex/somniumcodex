@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>梦闻录 | 016 - 进化餐</title>
+    <style>
+        * {margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft Yahei",sans-serif;}
+        body{
+            background:#080808;
+            color:#d8d8d8;
+            line-height:1.8;
+            padding-top:80px;
+            padding-left:40px;
+            padding-right:40px;
+            padding-bottom:40px;
+            font-size:18px;
+        }
+        .nav-bar{
+            position: fixed;
+            top:0;
+            left:0;
+            width:100%;
+            background:#111;
+            padding:12px 40px;
+            border-bottom:1px solid #282828;
+            z-index: 10;
+        }
+        .back{
+            display:inline-block;
+            color:#ffffff;
+            text-decoration:none;
+            font-size:16px;
+            padding:4px 0;
+        }
+        .back:hover{
+            color:#992222;
+        }
+        h1{
+            color:#fff;
+            font-size:30px;
+            letter-spacing:4px;
+            margin-bottom:8px;
+        }
+        .subtitle{
+            color:#888;
+            margin-bottom:15px;
+        }
+        hr{
+            border:none;
+            height:2px;
+            background:#e0e0e0;
+            margin:22px 0;
+        }
+        .info-line{
+            margin:6px 0;
+        }
+        .big-text{
+            font-size:24px;
+            color:#ffffff;
+            font-weight:bold;
+            margin:18px 0 8px;
+        }
+        /* 次级栏目标题：与主栏目同属一个章节，不再用同等大字 */
+        .sub-text{
+            font-size:20px;
+            color:#dcdcdc;
+            font-weight:bold;
+            margin:16px 0 6px;
+        }
+        /* 记录框内的条目标题：隶属于实验/访谈框，不做大字提醒 */
+        .box-title{
+            font-size:17px;
+            color:#eee;
+            font-weight:bold;
+            letter-spacing:1px;
+            margin:0 0 10px;
+        }
+        /* 框内子标题：隶属于某个实验条目，层级低于框标题 */
+        .box-sub{
+            font-size:15px;
+            color:#ccc;
+            font-weight:bold;
+            margin:14px 0 6px;
+        }
+        /* 实验中的子实验 / 子条目：重点加粗标出 */
+        .exp-sub{
+            font-weight:bold;
+            color:#fff;
+        }
+        /* 大实验标题：提行大字，独立于记录框上方 */
+        .exp-title{
+            font-size:21px;
+            color:#fff;
+            font-weight:bold;
+            letter-spacing:1px;
+            margin:18px 0 8px;
+        }
+        /* 大字警告：用于驳回、封存等最高级别结论 */
+        .warning-big{
+            font-size:26px;
+            color:#ff3333;
+            font-weight:bold;
+            letter-spacing:3px;
+            margin:22px 0 8px;
+            text-shadow:0 0 14px rgba(255,40,40,.55);
+        }
+        /* 对话与采访：说话人重点加粗，便于区分 */
+        .speaker{
+            font-weight:bold;
+            color:#ffd08a;
+        }
+        p{
+            margin-bottom:14px;
+        }
+        .del{
+            text-decoration: line-through;
+            color:#888;
+        }
+        a.internal-link{
+            color:#73b8ff;
+            text-decoration:none;
+        }
+        a.internal-link:hover{
+            color:#b6d8ff;
+        }
+        .page-nav{
+            margin-top:40px;
+            padding-top:18px;
+            border-top:1px solid #282828;
+            display:flex;
+            align-items:center;
+            gap:22px;
+            font-size:14px;
+            letter-spacing:1px;
+        }
+        .page-nav .nav-spacer{flex:1;}
+        .page-nav a{
+            color:#9a9a9a;
+            text-decoration:none;
+            transition:color .25s ease, letter-spacing .25s ease;
+        }
+        .page-nav a:hover{
+            color:#d8d8d8;
+            letter-spacing:2px;
+        }
+
+        /* ---------- 采访 / 实验记录框：白线边框 + 浅灰底 ---------- */
+        .record-box{
+            border:1px solid #e6e6e6;
+            background:rgba(210,210,210,0.09);
+            padding:14px 18px;
+            margin:16px 0;
+            border-radius:2px;
+        }
+        .record-box .big-text:first-child{margin-top:0;}
+        .record-box .box-title:first-child{margin-top:0;}
+        .record-box .exp-title:first-child{margin-top:0;}
+        .record-box p:last-child{margin-bottom:0;}
+
+    </style>
+</head>
+<body>
+    <div class="nav-bar">
+        <a id="backBtn" class="back" href="list.html">← 返回</a >
+    </div>
+
+    <h1 id="016">016-进化餐</h1>
+    <div class="subtitle">Somnium Codex · 异常实体档案</div>
+    <hr>
+
+    <p class="info-line">项目编号：016</p >
+    <p class="info-line">项目名称：进化餐</p >
+    <p class="info-line">收容等级：<span class="del">Safe</span>Euclid</p >
+    <hr>
+
+<p class="big-text">特殊收容措施：</p >
+
+<p><span class="del">允许所有人员在身体情受伤或者精神状态异常的情况下，进入016进行恢复</span></p >
+
+<p>016目前被封锁于██市一处废弃商圈的底商内。店面外围由收容局武装部队24小时驻守，严禁任何平民进入。</p >
+
+<p>禁止任何人员以任何理由点餐或试吃016内部产出的食物。所有从016内部带出的残余食物，必须用高强度水泥封存后深埋。</p >
+
+<p>若发现有平民误食，需立即进行强制隔离，并提前准备物理处决预案（因目前无任何逆转变异的手段）。</p >
+
+<p class="big-text">描述：</p >
+
+<p>该实体是一间名为███的餐厅，占地约6m×6m，其构造与内部装饰极其类似日式拉面馆，并设有味集中吧台（味集中カウンター）。</p >
+
+<p class="sub-text">开始点餐：</p >
+
+<p>当人员落座后，向出餐口塞入约30元人民币等价的任何物品，即可向窗口口述点餐。点餐可指定具体菜名，也可自定义任何材料，包括可食用与不可食用的材料。</p >
+
+<p class="sub-text">制作：</p >
+
+<p>点餐完成后，可听到后厨刀刃切击砧板的笃笃声、食材在容器内搅动摩擦的咕叽粘液声、绞肉机低沉的嗡鸣，以及器具碰撞、分装食材的细碎动静。</p >
+
+<p class="sub-text">出餐：</p >
+
+<p>装着料理的盘子会从吧台窗口滑出，食物可带走亦可现场食用。料理带有原料本身的味道，但尽管如此，所有食客都称之为"极其美味"。</p >
+
+<p class="sub-text">阶段一：</p >
+
+<p>若食用料理，食用者一开始会感到精神饱满，所有伤势全部恢复，身体保持至最佳状态。因此，食用者会对该料理产生依恋，并拒绝扔掉或销毁该料理。</p >
+
+<p class="sub-text">阶段二：</p >
+
+<p>食用料理2~3天后，食用者会产生异样变化，例如手上长出类似几丁质的外壳，或生出类似翅膀的外肢；具体变化取决于所食用料理的原料。</p >
+
+<p class="sub-text">阶段三：</p >
+
+<p>食用三天以上，食用者会彻底变异，丧失理智，并对所有人类产生强烈的攻击性。</p >
+
+<p class="big-text">实验记录</p >
+
+<div class="record-box experiment-box">
+
+<p class="exp-title">实验1 固体不可食用原料处理验证</p >
+
+<p>实验过程：以约30元人民币等价物品投入出餐口，分别点名以鹅卵石与实心金属手枪（模型）为唯一原料的料理，观察出餐形态。</p >
+
+<p>现象：后厨传来正常制备声响；出餐时，鹅卵石与手枪模型均已被切成块状或片状，与其他配料一同摆盘上桌；料理中可清晰辨认出原材料的形态与质地。</p >
+
+<p>实验结果：016可将任何固体物件作为原料制作料理，即便该物件不可食用、不具备食材属性；原料会经切块或切片处理后摆盘，食用者可明确辨识其来源。</p >
+
+<p>推测：016对"原料"的界定不限于可食用物质，其制作过程会对原料进行切块或切片等物理处理并摆盘；物件的不可食用性不影响料理被评价为"美味"。</p >
+
+</div>
+
+<div class="record-box experiment-box">
+
+<p class="exp-title">实验2 工业产品原料感官测试</p >
+
+<p>实验过程：以工业机油为原料点餐，记录料理的味觉、气味、外观与食用者反馈。</p >
+
+<p>现象：料理上桌后外观正常，入口味觉完全为机油，并带有强烈、刺激的机油气味；食用者仍一致评价该料理"极其美味"，与原料本身的刺鼻性质形成明显反差。</p >
+
+<p>实验结果：料理完整保留了原料的感官特征（机油的味觉与气味），但食用者的评价不受原料性质影响，均给出"极其美味"的结论。</p >
+
+<p>推测：016在保留原料感官特征的同时，对食用者的味觉认知施加了异常影响，使其对通常为厌恶刺激的工业机油产生正面评价；该影响或与阶段一的依恋反应存在关联。</p >
+
+</div>
+
+<div class="record-box experiment-box">
+
+<p class="exp-title">实验3 变异阶段性观察</p >
+
+<p>实验过程：对食用料理的实验体进行持续观察，逐日记录其生理与心理变化。</p >
+
+<p>现象：食用初期精神饱满、伤势恢复；2~3天出现几丁质外壳、外肢等异变，形态与料理原料相关；3天以上彻底变异、丧失理智并攻击人类。</p >
+
+<p>实验结果：变异进程稳定按三阶段推进，最终不可逆转。</p >
+
+<p>推测：料理的"进化"效应以原料为模板改写食用者躯体，变异方向与原料属性相关；目前无任何已知手段可逆转该进程。</p >
+
+</div>
+
+<div class="record-box experiment-box">
+
+<p class="exp-title">实验4 料理依恋与销毁拒绝测试</p >
+
+<p>实验过程：在阶段一，尝试强制丢弃或销毁剩余料理，观察食用者反应。</p >
+
+<p>现象：食用者强烈抗拒，拒绝丢弃或销毁料理，并出现攻击性言行。</p >
+
+<p>实验结果：阶段一食用者对料理产生不可逆依恋。</p >
+
+<p>推测：该依恋系016的认知影响所致，其目的或为确保料理被持续食用，以推进后续的变异进程。</p >
+
+</div>
+
+<p class="big-text">事件</p >
+
+<p>时间：██月██日</p >
+
+<p>一名顾客在016落座点餐时，因与朋友争执，玩笑般以该名朋友的姓名与身份为"原料"点选了一份料理。料理正常出餐，该顾客现场食用，未觉异常，并称其"极其美味"。</p >
+
+<p>事后数日，该名朋友突然失踪，家属报案。调查人员在比对当日监控与点餐记录后发现，016确已将这名朋友作为原料加工成料理，端上了该顾客所在的桌面。而该顾客食用时并不知晓盘中料理的真实来源，直至调查人员告知方才察觉。</p >
+
+<p>本次事件证实：016可将指定的人类个体作为原料制成料理，且料理在外观与风味上不会暴露其来源；食用者若未被事先告知，无法自行辨识。相关情报已列为机密，对平民封锁消息。</p >
+
+<nav class="page-nav">
+        <a id="navList" href="list.html?from=016:navList">档案列表</a>
+        <span class="nav-spacer"></span>
+        <a id="navPrev" href="15.html?from=016:navPrev">← 015 - 驱虫</a>
+    </nav>
+
+<script>
+/* 站内导航：折叠式返回——要么回目录，要么回会话里最初始的那个超链接位置 */
+(function () {
+    "use strict";
+    var KEY = "scx.session";
+    var RESTORE = "scx.restore";
+    var here = location.pathname.split("/").pop() || "index.html";
+    var isArchive = /^\d{3}\.html$/i.test(here);
+    var isList = here === "list.html";
+    var root = document.scrollingElement || document.documentElement;
+
+    function read(k) { try { return JSON.parse(sessionStorage.getItem(k) || "null"); } catch (e) { return null; } }
+    function write(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    function drop(k) { try { sessionStorage.removeItem(k); } catch (e) {} }
+    function base(href) { try { return new URL(href, location.href).pathname.split("/").pop() || "index.html"; } catch (e) { return ""; } }
+    function plain(ev) { return !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && !ev.altKey && (ev.button === undefined || ev.button === 0); }
+    function scrollerOf(el) {
+        var n = el.parentElement;
+        while (n && n !== document.body && n !== document.documentElement) {
+            var st = getComputedStyle(n);
+            if (/(auto|scroll)/.test(st.overflowY) && n.scrollHeight > n.clientHeight + 1) { return n; }
+            n = n.parentElement;
+        }
+        return root;
+    }
+    function pointOf(a) {
+        var sc = scrollerOf(a);
+        return { anchor: a.id || "", top: sc === root ? 0 : (sc.scrollTop || 0), y: window.pageYOffset || 0 };
+    }
+    function withPage(p, info) {
+        var o = { page: p.page !== undefined ? p.page : info.page };
+        o.anchor = p.anchor !== undefined ? p.anchor : (info.anchor || "");
+        o.top = p.top !== undefined ? p.top : (typeof info.top === "number" ? info.top : 0);
+        o.y = p.y !== undefined ? p.y : (typeof info.y === "number" ? info.y : 0);
+        return o;
+    }
+
+    /* 1. 记录超链接：目录入口；档案间跳转只保留会话里第一个链接位置 */
+    document.addEventListener("click", function (ev) {
+        var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+        if (!a || a.id === "backBtn" || !plain(ev) || a.target === "_blank") { return; }
+        var raw = a.getAttribute("href") || "";
+        if (!raw || raw.charAt(0) === "#" || raw.indexOf("javascript:") === 0) { return; }
+        var to = base(raw);
+        var s = read(KEY) || {};
+
+        if (isList && /^\d{3}\.html$/i.test(to)) {
+            s = { list: pointOf(a), origin: null };                 /* 目录 → 档案：开新会话 */
+        } else if (isArchive && to === "list.html") {
+            drop(KEY); return;                                       /* 档案 → 目录：结束会话 */
+        } else if (isArchive && /^\d{3}\.html$/i.test(to)) {
+            if (!s.origin) { s.origin = withPage({ page: here }, pointOf(a)); }
+            if (!s.list) { s.list = { anchor: "", top: 0, y: 0 }; }
+        } else {
+            return;
+        }
+        write(KEY, s);
+    }, true);
+
+    /* 2. 返回键只有两个目标：目录，或最初始的那个超链接位置 */
+    var backBtn = document.getElementById("backBtn");
+    if (backBtn) {
+        var s = read(KEY);
+        var target, info;
+        if (isArchive && s && s.origin && s.origin.page !== here) {
+            target = s.origin.page;
+            info = s.origin;
+        } else {
+            target = isList ? "index.html" : "list.html";
+            info = s && s.list ? s.list : null;
+        }
+        backBtn.setAttribute("href", target);
+        backBtn.addEventListener("click", function (ev) {
+            if (!plain(ev)) { return; }
+            if (info) { write(RESTORE, withPage({ page: target }, info)); }
+            else { drop(RESTORE); }
+        });
+    }
+
+    /* 3. 回到目标页后，恢复当初点下链接时的滚动位置 */
+    var pending = read(RESTORE);
+    drop(RESTORE);
+    if (pending && pending.page === here) {
+        var apply = function () {
+            var el = pending.anchor ? document.getElementById(pending.anchor) : null;
+            if (el) {
+                var sc = scrollerOf(el);
+                if (sc !== root && typeof pending.top === "number") { sc.scrollTop = pending.top; }
+            }
+            if (typeof pending.y === "number") { window.scrollTo(0, pending.y); }
+        };
+        var run = function () { requestAnimationFrame(function () { requestAnimationFrame(apply); }); };
+        if (document.readyState === "complete") { run(); }
+        else { window.addEventListener("load", run); }
+    }
+})();
+</script>
+</body>
+</html>

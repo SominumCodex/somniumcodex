@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>梦闻录 | 015 - 驱虫</title>
+    <style>
+        * {margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft Yahei",sans-serif;}
+        body{
+            background:#080808;
+            color:#d8d8d8;
+            line-height:1.8;
+            padding-top:80px;
+            padding-left:40px;
+            padding-right:40px;
+            padding-bottom:40px;
+            font-size:18px;
+        }
+        .nav-bar{
+            position: fixed;
+            top:0;
+            left:0;
+            width:100%;
+            background:#111;
+            padding:12px 40px;
+            border-bottom:1px solid #282828;
+            z-index: 10;
+        }
+        .back{
+            display:inline-block;
+            color:#ffffff;
+            text-decoration:none;
+            font-size:16px;
+            padding:4px 0;
+        }
+        .back:hover{
+            color:#992222;
+        }
+        h1{
+            color:#fff;
+            font-size:30px;
+            letter-spacing:4px;
+            margin-bottom:8px;
+        }
+        .subtitle{
+            color:#888;
+            margin-bottom:15px;
+        }
+        hr{
+            border:none;
+            height:2px;
+            background:#e0e0e0;
+            margin:22px 0;
+        }
+        .info-line{
+            margin:6px 0;
+        }
+        .big-text{
+            font-size:24px;
+            color:#ffffff;
+            font-weight:bold;
+            margin:18px 0 8px;
+        }
+        /* 次级栏目标题：与主栏目同属一个章节，不再用同等大字 */
+        .sub-text{
+            font-size:20px;
+            color:#dcdcdc;
+            font-weight:bold;
+            margin:16px 0 6px;
+        }
+        /* 记录框内的条目标题：隶属于实验/访谈框，不做大字提醒 */
+        .box-title{
+            font-size:17px;
+            color:#eee;
+            font-weight:bold;
+            letter-spacing:1px;
+            margin:0 0 10px;
+        }
+        /* 框内子标题：隶属于某个实验条目，层级低于框标题 */
+        .box-sub{
+            font-size:15px;
+            color:#ccc;
+            font-weight:bold;
+            margin:14px 0 6px;
+        }
+        /* 实验中的子实验 / 子条目：重点加粗标出 */
+        .exp-sub{
+            font-weight:bold;
+            color:#fff;
+        }
+        /* 大实验标题：提行大字，独立于记录框上方 */
+        .exp-title{
+            font-size:21px;
+            color:#fff;
+            font-weight:bold;
+            letter-spacing:1px;
+            margin:18px 0 8px;
+        }
+        /* 大字警告：用于驳回、封存等最高级别结论 */
+        .warning-big{
+            font-size:26px;
+            color:#ff3333;
+            font-weight:bold;
+            letter-spacing:3px;
+            margin:22px 0 8px;
+            text-shadow:0 0 14px rgba(255,40,40,.55);
+        }
+        /* 对话与采访：说话人重点加粗，便于区分 */
+        .speaker{
+            font-weight:bold;
+            color:#ffd08a;
+        }
+        p{
+            margin-bottom:14px;
+        }
+        .del{
+            text-decoration: line-through;
+            color:#888;
+        }
+        a.internal-link{
+            color:#73b8ff;
+            text-decoration:none;
+        }
+        a.internal-link:hover{
+            color:#b6d8ff;
+        }
+        .page-nav{
+            margin-top:40px;
+            padding-top:18px;
+            border-top:1px solid #282828;
+            display:flex;
+            align-items:center;
+            gap:22px;
+            font-size:14px;
+            letter-spacing:1px;
+        }
+        .page-nav .nav-spacer{flex:1;}
+        .page-nav a{
+            color:#9a9a9a;
+            text-decoration:none;
+            transition:color .25s ease, letter-spacing .25s ease;
+        }
+        .page-nav a:hover{
+            color:#d8d8d8;
+            letter-spacing:2px;
+        }
+
+        /* ---------- 采访 / 实验记录框：白线边框 + 浅灰底 ---------- */
+        .record-box{
+            border:1px solid #e6e6e6;
+            background:rgba(210,210,210,0.09);
+            padding:14px 18px;
+            margin:16px 0;
+            border-radius:2px;
+        }
+        .record-box .big-text:first-child{margin-top:0;}
+        .record-box .box-title:first-child{margin-top:0;}
+        .record-box .exp-title:first-child{margin-top:0;}
+        .record-box p:last-child{margin-bottom:0;}
+
+    </style>
+</head>
+<body>
+    <div class="nav-bar">
+        <a id="backBtn" class="back" href="list.html">← 返回</a >
+    </div>
+
+    <h1 id="015">015-驱虫</h1>
+    <div class="subtitle">Somnium Codex · 异常实体档案</div>
+    <hr>
+
+    <p class="info-line">项目编号：015</p >
+    <p class="info-line">项目名称：驱虫</p >
+    <p class="info-line">收容等级：Euclid</p >
+    <hr>
+
+<p class="big-text">特殊收容措施：</p >
+
+<p>015无法移动，在其所处位置建立收容所进行全天候监视收容，禁止一切无关人员来往。收容所大门实行24小时轮守，负责接应逃出人员。</p >
+
+<p>任何进入015内部的行动须经审批，行动人员须配备防护装备与远程通讯设备；一旦失联，立即启动搜救，不得擅自二次进入。</p >
+
+<p class="big-text">描述：</p >
+
+<p>015外部显现为一栋19世纪末安妮女王风格的乡间宅邸，占地面积约14m×12m（非内部面积）。</p >
+
+<p>房屋主体两层半，外墙铺满层层叠叠的横向木质壁板与弧形木瓦，风化褪色；建筑轮廓错落不对称，多个高低不一的三角山墙交错堆叠，屋顶坡度陡峭，铺深色木瓦。</p >
+
+<p>015内部脱离外壳限制，为独立亚空间，结构主要为主门厅、长廊、起居室、书房、佣人房、阳光房、餐室、储藏间共8间空间循环出现；其中主门厅、起居室、佣人房拥有通往二楼的楼梯，仅015-1可使用。</p >
+
+<p>015内部栖息着大量类人形实体015-1，其无脖颈与头部结构，无五官、无颅部组织，身高约1.43m。</p >
+
+<p>015-1群体内部构成一个结构简单的微型社会：部分个体负责一楼的巡逻与警戒，015-1O承担防御与清除职能，其余个体滞留二楼。群体行动高度协同，对外来者表现出一致的敌意。</p >
+
+<p>015-1存在特殊个体015-1O。015-1O可由颈部位置喷射出刺鼻、浓烈的工业杀虫喷雾气味液体，带有苦涩、微呛的化学药味，与市面上广谱杀虫气雾剂的气味高度相似，且具有腐蚀消融效果。其成分无法检测。</p >
+
+<p>015-1会从二楼前往一楼巡逻，若发现入侵者，会主动发动攻击，并唤起二楼其余015-1，攻击性极强。</p >
+
+<p class="big-text">交流系统：</p >
+
+<p>015-1之间通过一种简单的语言相互交流。该语言由短促的音节构成，以高频声波形式传播，频率超出人耳听觉上限，类似超声波；常规录音与探测设备无法捕捉，须使用特制高频录音阵列方可记录。</p >
+
+<p>015-1的交流用于协调巡逻、警戒与群体行动，是其微型社会运转的基础。经语言学家破译，该语言词汇有限，但足以支撑群体协作。</p >
+
+<p>交流记录显示，015-1将一切外部入侵者统称为"虫子"。</p >
+
+<p class="big-text">实验记录</p >
+
+<div class="record-box experiment-box">
+
+<p class="exp-title">实验1 015-1残骸解剖研究</p >
+
+<p>实验过程：在一次获批的武装侦查行动中击毙一名015-1个体，将其残骸带出收容间，进行解剖与组织分析。</p >
+
+<p>现象：残骸内部无常规骨骼与肌肉结构，躯体由一种致密的类几丁质组织构成；未见可辨识的消化、呼吸及神经系统结构，体腔中部存有与015-1O喷雾气味相似的残留液体。</p >
+
+<p>实验结果：确认015-1为非典型生物构造，其躯体组织与015-1O的腐蚀性物质存在关联；未能从残骸中提取可识别的生物遗传信息。</p >
+
+<p>推测：015-1或为某种人工或异常培育的群体单元，其躯体结构服务于巡逻、攻击与腐蚀职能，而非维持个体生命。</p >
+
+</div>
+
+<div class="record-box experiment-box">
+
+<p class="exp-title">实验2 015-1O腐蚀性喷雾物质研究</p >
+
+<p>实验过程：采集015-1O喷射的液体样本，分别作用于金属、木材、塑料与有机组织，记录腐蚀过程，并尝试进行成分分析。</p >
+
+<p>现象：样本接触各类材料后迅速产生消融，金属表面出现蜂窝状蚀孔，有机组织被快速分解；常规质谱与色谱检测均无法解析其成分，读数始终显示为空白。</p >
+
+<p>实验结果：确认该液体具有广谱腐蚀性，可有效消融绝大多数常见材料；其成分无法被现有检测手段识别。</p >
+
+<p>推测：该液体并非已知化学物质，其腐蚀机制可能源于异常效应而非化学反应，故无法被常规仪器解析；015-1O以其作为清除入侵者的主要手段。</p >
+
+</div>
+
+<div class="record-box experiment-box">
+
+<p class="exp-title">实验3 015-1交流语言破译</p >
+
+<p>实验过程：在015内部布设特制高频录音阵列，连续录制015-1群体的交流声；由语言学家对录音进行反复比对分析，并结合入侵事件中的声波记录进行情境对照。</p >
+
+<p>现象：常规录音设备未捕捉到任何声响；高频阵列记录到大量短促、重复的音节组合，频率超出人耳听觉上限，个体间以固定模式应答。在研究人员进入015后，某一类音节组合的出现频率显著升高。</p >
+
+<p>实验结果：确认015-1使用高频声波语言，词汇有限；经反复对照破译，确认高频重复的音节组合指代"入侵者"，语言学家将其译为"虫子"，另破译出表示"警戒""归巢"等少量词汇。</p >
+
+<p>推测：015-1以"虫子"统称一切外部入侵者，表明其具备区分自身群体与外部威胁的认知能力；其语言虽简单，但足以支撑巡逻警戒与群体协作。</p >
+
+</div>
+
+<div class="record-box experiment-box">
+
+<p class="exp-title">实验4 微型社会结构观察</p >
+
+<p>实验过程：通过监控设备长期观测015内部015-1群体的活动，记录个体分工、数量变化与互动模式。</p >
+
+<p>现象：一楼巡逻个体定时轮换，015-1O多驻守于楼梯口与出入口附近；当巡逻个体发现异常时，会以高频声波呼唤二楼群体增援，增援个体沿楼梯迅速下撤。</p >
+
+<p>实验结果：确认015-1群体存在明确分工与协作机制，呈现微型社会结构；楼梯为其垂直调动的唯一通道，且仅015-1可使用。</p >
+
+<p>推测：015-1群体围绕巢穴形成简单的社会性组织，分工与协作能力使其具备较强的群体防御效能；控制楼梯通道或为削弱其协同的关键。</p >
+
+</div>
+
+<nav class="page-nav">
+        <a id="navList" href="list.html?from=015:navList">档案列表</a>
+        <span class="nav-spacer"></span>
+        <a id="navPrev" href="14.html?from=015:navPrev">← 014 - 蜂王</a>
+        <a id="navNext" href="16.html?from=015:navNext">016 - 进化餐 →</a>
+    </nav>
+
+<script>
+/* 站内导航：折叠式返回——要么回目录，要么回会话里最初始的那个超链接位置 */
+(function () {
+    "use strict";
+    var KEY = "scx.session";
+    var RESTORE = "scx.restore";
+    var here = location.pathname.split("/").pop() || "index.html";
+    var isArchive = /^\d{3}\.html$/i.test(here);
+    var isList = here === "list.html";
+    var root = document.scrollingElement || document.documentElement;
+
+    function read(k) { try { return JSON.parse(sessionStorage.getItem(k) || "null"); } catch (e) { return null; } }
+    function write(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    function drop(k) { try { sessionStorage.removeItem(k); } catch (e) {} }
+    function base(href) { try { return new URL(href, location.href).pathname.split("/").pop() || "index.html"; } catch (e) { return ""; } }
+    function plain(ev) { return !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && !ev.altKey && (ev.button === undefined || ev.button === 0); }
+    function scrollerOf(el) {
+        var n = el.parentElement;
+        while (n && n !== document.body && n !== document.documentElement) {
+            var st = getComputedStyle(n);
+            if (/(auto|scroll)/.test(st.overflowY) && n.scrollHeight > n.clientHeight + 1) { return n; }
+            n = n.parentElement;
+        }
+        return root;
+    }
+    function pointOf(a) {
+        var sc = scrollerOf(a);
+        return { anchor: a.id || "", top: sc === root ? 0 : (sc.scrollTop || 0), y: window.pageYOffset || 0 };
+    }
+    function withPage(p, info) {
+        var o = { page: p.page !== undefined ? p.page : info.page };
+        o.anchor = p.anchor !== undefined ? p.anchor : (info.anchor || "");
+        o.top = p.top !== undefined ? p.top : (typeof info.top === "number" ? info.top : 0);
+        o.y = p.y !== undefined ? p.y : (typeof info.y === "number" ? info.y : 0);
+        return o;
+    }
+
+    /* 1. 记录超链接：目录入口；档案间跳转只保留会话里第一个链接位置 */
+    document.addEventListener("click", function (ev) {
+        var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+        if (!a || a.id === "backBtn" || !plain(ev) || a.target === "_blank") { return; }
+        var raw = a.getAttribute("href") || "";
+        if (!raw || raw.charAt(0) === "#" || raw.indexOf("javascript:") === 0) { return; }
+        var to = base(raw);
+        var s = read(KEY) || {};
+
+        if (isList && /^\d{3}\.html$/i.test(to)) {
+            s = { list: pointOf(a), origin: null };                 /* 目录 → 档案：开新会话 */
+        } else if (isArchive && to === "list.html") {
+            drop(KEY); return;                                       /* 档案 → 目录：结束会话 */
+        } else if (isArchive && /^\d{3}\.html$/i.test(to)) {
+            if (!s.origin) { s.origin = withPage({ page: here }, pointOf(a)); }
+            if (!s.list) { s.list = { anchor: "", top: 0, y: 0 }; }
+        } else {
+            return;
+        }
+        write(KEY, s);
+    }, true);
+
+    /* 2. 返回键只有两个目标：目录，或最初始的那个超链接位置 */
+    var backBtn = document.getElementById("backBtn");
+    if (backBtn) {
+        var s = read(KEY);
+        var target, info;
+        if (isArchive && s && s.origin && s.origin.page !== here) {
+            target = s.origin.page;
+            info = s.origin;
+        } else {
+            target = isList ? "index.html" : "list.html";
+            info = s && s.list ? s.list : null;
+        }
+        backBtn.setAttribute("href", target);
+        backBtn.addEventListener("click", function (ev) {
+            if (!plain(ev)) { return; }
+            if (info) { write(RESTORE, withPage({ page: target }, info)); }
+            else { drop(RESTORE); }
+        });
+    }
+
+    /* 3. 回到目标页后，恢复当初点下链接时的滚动位置 */
+    var pending = read(RESTORE);
+    drop(RESTORE);
+    if (pending && pending.page === here) {
+        var apply = function () {
+            var el = pending.anchor ? document.getElementById(pending.anchor) : null;
+            if (el) {
+                var sc = scrollerOf(el);
+                if (sc !== root && typeof pending.top === "number") { sc.scrollTop = pending.top; }
+            }
+            if (typeof pending.y === "number") { window.scrollTo(0, pending.y); }
+        };
+        var run = function () { requestAnimationFrame(function () { requestAnimationFrame(apply); }); };
+        if (document.readyState === "complete") { run(); }
+        else { window.addEventListener("load", run); }
+    }
+})();
+</script>
+</body>
+</html>
