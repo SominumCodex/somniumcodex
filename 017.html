@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>梦闻录 | 017 - 云龙</title>
+    <style>
+        * {margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft Yahei",sans-serif;}
+        body{
+            background:#080808;
+            color:#d8d8d8;
+            line-height:1.8;
+            padding-top:80px;
+            padding-left:40px;
+            padding-right:40px;
+            padding-bottom:40px;
+            font-size:18px;
+        }
+        .nav-bar{
+            position: fixed;
+            top:0;
+            left:0;
+            width:100%;
+            background:#111;
+            padding:12px 40px;
+            border-bottom:1px solid #282828;
+            z-index: 10;
+        }
+        .back{
+            display:inline-block;
+            color:#ffffff;
+            text-decoration:none;
+            font-size:16px;
+            padding:4px 0;
+        }
+        .back:hover{
+            color:#992222;
+        }
+        h1{
+            color:#fff;
+            font-size:30px;
+            letter-spacing:4px;
+            margin-bottom:8px;
+        }
+        .subtitle{
+            color:#888;
+            margin-bottom:15px;
+        }
+        hr{
+            border:none;
+            height:2px;
+            background:#e0e0e0;
+            margin:22px 0;
+        }
+        .info-line{
+            margin:6px 0;
+        }
+        .big-text{
+            font-size:24px;
+            color:#ffffff;
+            font-weight:bold;
+            margin:18px 0 8px;
+        }
+        /* 次级栏目标题：与主栏目同属一个章节，不再用同等大字 */
+        .sub-text{
+            font-size:20px;
+            color:#dcdcdc;
+            font-weight:bold;
+            margin:16px 0 6px;
+        }
+        /* 记录框内的条目标题：隶属于实验/访谈框，不做大字提醒 */
+        .box-title{
+            font-size:17px;
+            color:#eee;
+            font-weight:bold;
+            letter-spacing:1px;
+            margin:0 0 10px;
+        }
+        /* 框内子标题：隶属于某个实验条目，层级低于框标题 */
+        .box-sub{
+            font-size:15px;
+            color:#ccc;
+            font-weight:bold;
+            margin:14px 0 6px;
+        }
+        /* 实验中的子实验 / 子条目：重点加粗标出 */
+        .exp-sub{
+            font-weight:bold;
+            color:#fff;
+        }
+        /* 大实验标题：提行大字，独立于记录框上方 */
+        .exp-title{
+            font-size:21px;
+            color:#fff;
+            font-weight:bold;
+            letter-spacing:1px;
+            margin:18px 0 8px;
+        }
+        /* 大字警告：用于驳回、封存等最高级别结论 */
+        .warning-big{
+            font-size:26px;
+            color:#ff3333;
+            font-weight:bold;
+            letter-spacing:3px;
+            margin:22px 0 8px;
+            text-shadow:0 0 14px rgba(255,40,40,.55);
+        }
+        /* 对话与采访：说话人重点加粗，便于区分 */
+        .speaker{
+            font-weight:bold;
+            color:#ffd08a;
+        }
+        p{
+            margin-bottom:14px;
+        }
+        .del{
+            text-decoration: line-through;
+            color:#888;
+        }
+        a.internal-link{
+            color:#73b8ff;
+            text-decoration:none;
+        }
+        a.internal-link:hover{
+            color:#b6d8ff;
+        }
+        .page-nav{
+            margin-top:40px;
+            padding-top:18px;
+            border-top:1px solid #282828;
+            display:flex;
+            align-items:center;
+            gap:22px;
+            font-size:14px;
+            letter-spacing:1px;
+        }
+        .page-nav .nav-spacer{flex:1;}
+        .page-nav a{
+            color:#9a9a9a;
+            text-decoration:none;
+            transition:color .25s ease, letter-spacing .25s ease;
+        }
+        .page-nav a:hover{
+            color:#d8d8d8;
+            letter-spacing:2px;
+        }
+
+        /* ---------- 采访 / 实验记录框：白线边框 + 浅灰底 ---------- */
+        .record-box{
+            border:1px solid #e6e6e6;
+            background:rgba(210,210,210,0.09);
+            padding:14px 18px;
+            margin:16px 0;
+            border-radius:2px;
+        }
+        .record-box .big-text:first-child{margin-top:0;}
+        .record-box .box-title:first-child{margin-top:0;}
+        .record-box .exp-title:first-child{margin-top:0;}
+        .record-box p:last-child{margin-bottom:0;}
+
+    </style>
+</head>
+<body>
+    <div class="nav-bar">
+        <a id="backBtn" class="back" href="list.html">← 返回</a >
+    </div>
+
+<h1 id="017">017-云龙</h1>
+    <div class="subtitle">Somnium Codex · 异常实体档案</div>
+    <hr>
+
+    <p class="info-line">项目编号：017</p >
+    <p class="info-line">项目名称：云龙</p >
+    <p class="info-line">收容等级：Safe</p >
+    <hr>
+
+<p class="big-text">特殊收容措施：</p >
+
+<p>017收容至专门的收容房间，房内配置特制猫抓板、爬架等各类设施。在禁止出行时段，须保证每12小时由人员陪伴017玩耍30分钟。</p >
+
+<p>每周一、周四禁止017离开收容间，其余时间允许017自由出入收容间。</p >
+
+<p>禁止一切攻击、伤害017的行为。</p >
+
+<p class="big-text">描述：</p >
+
+<p>目前发现的017全部个体共11只，体长通常在48cm至55cm之间，通体多呈白色，智商等同于6岁儿童。</p >
+
+<p>017躯体修长，整体呈流线型；头部生有一对锥形角，吻部延长，具尖齿；背部附着半透明的膜状双翼，通常折叠于背部，翼根连接肩侧；尾部细长，约占总体长二分之一。</p >
+
+<p>017疑似结合雪貂特征，体表覆盖极其柔软、类似高级绒毛或蚕丝的鳞片，躯体柔韧，可大幅度蜷曲、扭转、盘绕；触诊体表触感柔软，受外力按压时容易形变。</p >
+
+<p>017具有探知所有生物恶意情绪、感知危险的能力，因此对大部分人类不表现恶意。</p >
+
+<p>017喜欢趴在其完全信任的唯一人类的脖颈处，并对该人类具有极强的情感感知能力；可通过改变自身体温、贴紧该人类颈动脉并散发少量烟雾，达成安神效果。</p >
+
+<p>017的完全信任条件严苛，现已知有3只017选中人类并结成搭档。</p >
+
+<p>017身上偶尔会散发一种雾状气体，并可控制该气体的扩散与收敛。该气体具有安稳情绪、缓解紧张的效果，对极具攻击性的实体效果绝佳。</p >
+
+<p>017具备雾化能力，可将自身瞬间转化为烟雾状态，并可携带任何被其触摸的物体或生物一同雾化，可无视所有物理干扰。推测017散发的气体即为其身体的一部分。</p >
+
+<p class="big-text">实验记录</p >
+
+<div class="record-box experiment-box">
+
+<p class="exp-title">实验1 智商测试</p >
+
+<p>实验过程：对017实施一系列动物认知测试，包括迷宫穿行、工具取食与镜像识别，记录其完成情况。</p >
+
+<p>现象：017能顺利完成简单迷宫并借助工具获取食物；面对镜像表现出好奇与试探，但未能稳定识别镜中影像为自身。其对测试人员的情绪变化反应敏锐，会主动靠近情绪低落者。</p >
+
+<p>实验结果：017的认知水平等同于6岁儿童，具备初步的问题解决能力与较强的情绪感知力。</p >
+
+<p>推测：017的认知与情感能力远超一般动物，其信任与绑定行为可能建立在情感认知之上，而非单纯的本能。</p >
+
+</div>
+
+<div class="record-box experiment-box">
+
+<p class="exp-title">实验2 雾状物质分析</p >
+
+<p>实验过程：收集017散发的雾状气体样本，进行成分检测，并观察暴露于该气体的人员与实体的状态变化。</p >
+
+<p>现象：常规检测显示该气体为某种未知气溶胶，成分无法完全解析；暴露人员情绪明显平稳、紧张感下降；对高攻击性实体测试时，其攻击行为显著抑制。</p >
+
+<p>实验结果：确认该气体具有安稳情绪、缓解紧张的效果，对高攻击性实体效果极佳。</p >
+
+<p>推测：该气体或为017身体的一部分，通过未知机制作用于神经系统；其成分无法解析，推测并非常规物质。</p >
+
+</div>
+
+<div class="record-box experiment-box">
+
+<p class="exp-title">实验3 信任条件实验</p >
+
+<p>实验过程：安排不同身份、能力的人员与多只017长期接触，记录信任建立的过程与结果，并访谈已结成搭档的弥散人员。</p >
+
+<p>现象：绝大多数人员即使长期接触也无法获得017的信任；少数人员在无任何主动行为的情况下被017主动选中并趴上脖颈。三只已绑定017的人员均表示，被选中并非依靠任何刻意行为。</p >
+
+<p>实验结果：017的完全信任条件严苛，与身份、能力、接触时长均无明显关联；现确认有3只017选中人类并结成搭档，其余个体尚未选定对象。</p >
+
+<p>推测：综合多名弥散者的口头描述，017的选中条件更接近灵魂层面的绑定——被选中者形容"像是灵魂被轻轻扣住"，而非后天接触或能力吸引。该绑定似乎由017单方面判定，人类无法主动促成或拒绝。</p >
+
+</div>
+
+<div class="record-box experiment-box">
+
+<p class="exp-title">实验4 危险感知能力测试</p >
+
+<p>实验过程：安排人员对017隐藏恶意，或使怀有恶意者接近017所信任的对象，观察017的反应。</p >
+
+<p>现象：017能准确对怀有恶意者表现出警戒与敌意，即使对方表面并无异常举动；对无恶意者则始终温和。当信任对象受到威胁时，017会立即进入戒备并发出警告叫声。</p >
+
+<p>实验结果：确认017具备探知生物恶意情绪、感知危险的能力，可据此区分威胁与非威胁。</p >
+
+<p>推测：017对大部分人类不表现恶意，正是基于其对恶意情绪的探知；该能力或与其灵魂绑定特性相关，使其对搭档的处境格外敏感。</p >
+
+</div>
+
+<div class="record-box experiment-box">
+
+<p class="exp-title">实验5 极限雾化能力测试</p >
+
+<p>实验过程：测试017雾化的极限参数，包括最大雾气扩散范围、雾中可见距离、可携带物体质量、持续时间及抗干扰能力。</p >
+
+<p>现象：017可瞬间将自身转化为烟雾状态，并携带被其触摸的物体或生物一同雾化；雾化状态下常规物理手段对其完全无效。测得雾气有效扩散半径约15m，雾气内部能见度不足0.5m；可携带物体质量上限约为自体重的1.5倍，单次雾化持续上限约40分钟。雾气消散后017于原地重新凝聚，形态完好。</p >
+
+<p>实验结果：017的雾化能力可无视所有物理干扰，可携带接触物同步雾化，雾气内部近乎不可视；相关参数已测定并记录。</p >
+
+<p>推测：017散发的气体确为其身体的延伸，雾中低能见度或为刻意形成的遮蔽效果，用于隐藏自身与携带物；该能力兼具移动、隐匿与防护用途。</p >
+
+</div>
+
+<div class="record-box experiment-box">
+
+<p class="exp-title">实验6 镇定效果对照测试</p >
+
+<p>实验过程：将017雾气分别施加于高攻击性异常实体与情绪失控人员，对照观察镇定效果与持续时间。</p >
+
+<p>现象：高攻击性实体在接触雾气后攻击行为迅速停止，进入短暂休眠或平静状态；情绪失控人员在数分钟内恢复冷静。停用雾气后，实体逐渐恢复原有状态，无永久性影响。</p >
+
+<p>实验结果：017雾气可对攻击性实体与失控人员产生强效镇定作用，效果显著但非永久。</p >
+
+<p>推测：017的镇定效果源于雾气对情绪的安抚作用，对其搭档亦通过颈动脉贴合并散发少量烟雾实现，二者应为同一机制的不同应用。</p >
+
+</div>
+
+<p class="big-text">访谈记录</p >
+
+<p><span class="speaker">特工：</span>凭什么游梦那家伙有一只龙！他明明什么都没干，就走进收容间就有条龙趴过去了！他一定是用了他入梦的能力，让那龙强行信任他。</p >
+
+<p><span class="speaker">研究人员：</span>冷静，我明白你的激动，也明白你想要成为"弥散"的急迫。但我们目前也无法得知信任的条件，而且每一只017的条件都不一样。它们应该会有一种灵魂感知，选中了特工游梦，当然也不排除他使用了能力。</p >
+
+<p><span class="speaker">特工：</span>这根本不公平。</p >
+
+<p><span class="speaker">游梦：</span>乱说什么，我被选中那是我和他真的灵魂契合了，对吧。</p >
+
+<p>（游梦脖颈上的017咯吱叫了一声，抖动散落一些雾气。）</p >
+
+<p><span class="speaker">特工：</span>…………</p >
+
+<p class="big-text">事件</p >
+
+<p>时间：██月██日</p >
+
+<p>007于收容突破事件中逃出，途中撞上一名正在执行巡逻任务的弥散人员。该弥散人员并未辨别出007的伪装形态。</p >
+
+<p>017却迅速察觉到危险，发出高亢的龙吟般叫声，随即释放雾气并使整体雾化。007意识到自己被发现，准备发起攻击，却在接触雾气后迅速吸收雾气，随即昏迷倒地。</p >
+
+<p>本次事件中，弥散人员全程未受伤害。事后确认，017是在弥散人员察觉之前独立完成危险识别与镇压，验证了其对恶意情绪的敏锐感知及雾气的强效镇定能力。</p >
+
+<p class="big-text">特殊人员</p >
+
+<p>将017的搭档人员编制为特殊特种人员，代号"弥散"。</p >
+
+<p>该类人员用于收容失效事件，对逃出物施加镇定效果，执行特殊镇压任务。</p >
+
+<nav class="page-nav">
+        <a id="navList" href="list.html?from=017:navList">档案列表</a>
+        <span class="nav-spacer"></span>
+        <a id="navPrev" href="016.html?from=017:navPrev">← 016 - 进化餐</a>
+    </nav>
+
+<script>
+/* 站内导航：折叠式返回——要么回目录，要么回会话里最初始的那个超链接位置 */
+(function () {
+    "use strict";
+    var KEY = "scx.session";
+    var RESTORE = "scx.restore";
+    var here = location.pathname.split("/").pop() || "index.html";
+    var isArchive = /^\d{3}\.html$/i.test(here);
+    var isList = here === "list.html";
+    var root = document.scrollingElement || document.documentElement;
+
+    function read(k) { try { return JSON.parse(sessionStorage.getItem(k) || "null"); } catch (e) { return null; } }
+    function write(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    function drop(k) { try { sessionStorage.removeItem(k); } catch (e) {} }
+    function base(href) { try { return new URL(href, location.href).pathname.split("/").pop() || "index.html"; } catch (e) { return ""; } }
+    function plain(ev) { return !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && !ev.altKey && (ev.button === undefined || ev.button === 0); }
+    function scrollerOf(el) {
+        var n = el.parentElement;
+        while (n && n !== document.body && n !== document.documentElement) {
+            var st = getComputedStyle(n);
+            if (/(auto|scroll)/.test(st.overflowY) && n.scrollHeight > n.clientHeight + 1) { return n; }
+            n = n.parentElement;
+        }
+        return root;
+    }
+    function pointOf(a) {
+        var sc = scrollerOf(a);
+        return { anchor: a.id || "", top: sc === root ? 0 : (sc.scrollTop || 0), y: window.pageYOffset || 0 };
+    }
+    function withPage(p, info) {
+        var o = { page: p.page !== undefined ? p.page : info.page };
+        o.anchor = p.anchor !== undefined ? p.anchor : (info.anchor || "");
+        o.top = p.top !== undefined ? p.top : (typeof info.top === "number" ? info.top : 0);
+        o.y = p.y !== undefined ? p.y : (typeof info.y === "number" ? info.y : 0);
+        return o;
+    }
+
+    /* 1. 记录超链接：目录入口；档案间跳转只保留会话里第一个链接位置 */
+    document.addEventListener("click", function (ev) {
+        var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+        if (!a || a.id === "backBtn" || !plain(ev) || a.target === "_blank") { return; }
+        var raw = a.getAttribute("href") || "";
+        if (!raw || raw.charAt(0) === "#" || raw.indexOf("javascript:") === 0) { return; }
+        var to = base(raw);
+        var s = read(KEY) || {};
+
+        if (isList && /^\d{3}\.html$/i.test(to)) {
+            s = { list: pointOf(a), origin: null };                 /* 目录 → 档案：开新会话 */
+        } else if (isArchive && to === "list.html") {
+            drop(KEY); return;                                       /* 档案 → 目录：结束会话 */
+        } else if (isArchive && /^\d{3}\.html$/i.test(to)) {
+            if (!s.origin) { s.origin = withPage({ page: here }, pointOf(a)); }
+            if (!s.list) { s.list = { anchor: "", top: 0, y: 0 }; }
+        } else {
+            return;
+        }
+        write(KEY, s);
+    }, true);
+
+    /* 2. 返回键只有两个目标：目录，或最初始的那个超链接位置 */
+    var backBtn = document.getElementById("backBtn");
+    if (backBtn) {
+        var s = read(KEY);
+        var target, info;
+        if (isArchive && s && s.origin && s.origin.page !== here) {
+            target = s.origin.page;
+            info = s.origin;
+        } else {
+            target = isList ? "index.html" : "list.html";
+            info = s && s.list ? s.list : null;
+        }
+        backBtn.setAttribute("href", target);
+        backBtn.addEventListener("click", function (ev) {
+            if (!plain(ev)) { return; }
+            if (info) { write(RESTORE, withPage({ page: target }, info)); }
+            else { drop(RESTORE); }
+        });
+    }
+
+    /* 3. 回到目标页后，恢复当初点下链接时的滚动位置 */
+    var pending = read(RESTORE);
+    drop(RESTORE);
+    if (pending && pending.page === here) {
+        var apply = function () {
+            var el = pending.anchor ? document.getElementById(pending.anchor) : null;
+            if (el) {
+                var sc = scrollerOf(el);
+                if (sc !== root && typeof pending.top === "number") { sc.scrollTop = pending.top; }
+            }
+            if (typeof pending.y === "number") { window.scrollTo(0, pending.y); }
+        };
+        var run = function () { requestAnimationFrame(function () { requestAnimationFrame(apply); }); };
+        if (document.readyState === "complete") { run(); }
+        else { window.addEventListener("load", run); }
+    }
+})();
+</script>
+</body>
+</html>
